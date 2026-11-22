@@ -20,14 +20,18 @@ import {
   Settings2,
   ShieldCheck,
   Square,
+  Trash2,
   Workflow,
   X,
 } from "lucide-react";
 import {
   api,
   Analysis,
+  ImportedDataset,
   Engine,
   ENGINES,
+  RESULT_ENGINES,
+  type ResultEngineId,
   Job,
   NAMES,
   Residue,
@@ -39,6 +43,7 @@ import {
 } from "./types";
 import "./style.css";
 import EngineCard from "./EngineCard";
+import ScoreImport from "./ScoreImport";
 const StructureViewer = lazy(() => import("./StructureViewer"));
 const AnalyticsPanel = lazy(() => import("./AnalyticsPanel"));
 const units: Record<string, string> = {
@@ -47,7 +52,63 @@ const units: Record<string, string> = {
   saambe3d: "kcal/mol",
   budealascan: "kcal/mol",
   flex_ddg: "REU",
+  mcsm_ppi2: "kcal/mol",
 };
+
+function heatStyle(
+  view: "table" | "heatmap",
+  value: number | undefined | null,
+  unit: string,
+) {
+  if (view !== "heatmap" || value == null) return undefined;
+  const opacity = Math.min(
+    0.4,
+    0.035 + Math.abs(value) / (unit === "REU" ? 20 : 8),
+  );
+  return {
+    background: `rgba(${value > 0 ? "198,147,69" : "77,128,176"},${opacity})`,
+  };
+}
+
+type ResultColumn = {
+  label: string;
+  engine?: ResultEngineId;
+  imports: (ImportedDataset["series"][number] & { filename: string })[];
+};
+
+function resultColumns(datasets: ImportedDataset[], rows: ResultRow[]) {
+  const normalize = (label: string) =>
+    label.toLowerCase().replace(/[\s_-]+/g, "");
+  const columns = new Map<string, ResultColumn>();
+  for (const engine of RESULT_ENGINES) {
+    columns.set(normalize(NAMES[engine]), {
+      label: NAMES[engine],
+      engine,
+      imports: [],
+    });
+  }
+  for (const dataset of datasets) {
+    for (const series of dataset.series) {
+      const key = normalize(series.engine);
+      const column =
+        columns.get(key) ??
+        ({ label: series.engine, imports: [] } as ResultColumn);
+      column.imports.push({ ...series, filename: dataset.name });
+      columns.set(key, column);
+    }
+  }
+  return Array.from(columns.values()).map((column) => {
+    const labels = new Set(column.imports.map((source) => source.unit));
+    if (
+      column.engine &&
+      (!labels.size ||
+        rows.some((row) => row.scores[column.engine!]?.value != null))
+    ) {
+      labels.add(units[column.engine]);
+    }
+    return { ...column, unit: labels.size === 1 ? [...labels][0] : null };
+  });
+}
 
 function App() {
   const { language, setLanguage, t, message } = useLanguage();
@@ -55,7 +116,7 @@ function App() {
     "workbench",
   );
   const [history, setHistory] = useState<
-      { id: string; name: string; candidates: number }[]
+      { id: string; name: string; candidates: number; created: number }[]
     >([]),
     [engines, setEngines] = useState<Engine[]>([]);
   const [source, setSource] = useState<StructureInfo | null>(null),
@@ -252,6 +313,25 @@ function App() {
   const running = allJobs.filter((j) =>
     ["queued", "running"].includes(j.status),
   );
+  const columns = resultColumns(analysis?.imports ?? [], rows);
+  const columnWidths = [44, 108, 84, ...columns.map(() => 112), 150];
+  const imported = (dataset: ImportedDataset) => {
+    setAnalysis((current) => {
+      if (!current || current.id !== analysis?.id) return current;
+      const imports = (current.imports ?? []).filter(
+        (item) => item.name !== dataset.name,
+      );
+      return {
+        ...current,
+        imports: [...imports, dataset].sort((a, b) =>
+          a.name.localeCompare(b.name),
+        ),
+      };
+    });
+    setNotice(
+      `외부 점수 ${dataset.series.reduce((n, series) => n + Object.keys(series.values).length, 0)}개를 불러왔습니다.`,
+    );
+  };
   const scoreCell = (s: Score | undefined) =>
     !s ? (
       <span className="empty-value">—</span>
@@ -269,12 +349,92 @@ function App() {
       <span className={s.value >= 0 ? "positive" : "negative"}>
         {s.value > 0 ? "+" : ""}
         {s.value.toFixed(2)}
-        <small>
-          {s.completed}/{s.planned}
-          {s.sd !== null ? ` · SD ${s.sd.toFixed(2)}` : ""}
-        </small>
+        {s.planned > 1 && (
+          <small>
+            {s.completed}/{s.planned}
+            {s.sd !== null ? ` · SD ${s.sd.toFixed(2)}` : ""}
+          </small>
+        )}
       </span>
     );
+  const clearAnalysis = () => {
+    setSource(null);
+    setAnalysis(null);
+    setRows([]);
+    setJobs([]);
+    setSelection(new Set());
+    setFocused(null);
+    setNotice("");
+  };
+  const historyList = (
+    <div className="history-list">
+      {history.length ? (
+        history.map((h) => {
+          const created = new Date(h.created * 1000).toLocaleString(language);
+          const label = t("{0} 분석 삭제", h.name);
+          return (
+            <div
+              key={h.id}
+              className={
+                "history-entry" + (analysis?.id === h.id ? " selected" : "")
+              }
+            >
+              <button
+                className="history-open"
+                title={h.name + " · " + created}
+                disabled={busy}
+                onClick={() => act(() => openAnalysis(h.id))}
+              >
+                <Layers3 size={15} />
+                <span>
+                  {h.name}
+                  <small>
+                    {h.candidates}
+                    {t("개 계산 후보")}
+                  </small>
+                </span>
+              </button>
+              <button
+                className="history-delete"
+                aria-label={label}
+                title={label}
+                disabled={busy}
+                onClick={() => {
+                  if (
+                    !window.confirm(
+                      t(
+                        "‘{0}’ 분석({1})을 삭제할까요? 확인하면 계산 결과, 가져온 CSV 점수와 작업 기록이 즉시 삭제되며 복구할 수 없습니다.",
+                        h.name,
+                        created,
+                      ),
+                    )
+                  )
+                    return;
+                  act(async () => {
+                    await api(`/analyses/${h.id}`, "DELETE");
+                    setHistory((items) =>
+                      items.filter((item) => item.id !== h.id),
+                    );
+                    setAllJobs((items) =>
+                      items.filter((job) => job.analysis_id !== h.id),
+                    );
+                    if (analysis?.id === h.id) clearAnalysis();
+                  });
+                }}
+              >
+                <Trash2 size={15} />
+              </button>
+            </div>
+          );
+        })
+      ) : (
+        <p>
+          {t("첫 분석을 시작하면")} <br />
+          {t("이곳에 기록됩니다.")}
+        </p>
+      )}
+    </div>
+  );
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -309,41 +469,14 @@ function App() {
           <button
             aria-label={t("새 분석")}
             onClick={() => {
-              setSource(null);
-              setAnalysis(null);
-              setRows([]);
-              setJobs([]);
+              clearAnalysis();
               setPage("workbench");
             }}
           >
             <Plus size={16} />
           </button>
         </div>
-        <div className="history-list">
-          {history.length ? (
-            history.map((h) => (
-              <button
-                key={h.id}
-                className={analysis?.id === h.id ? "selected" : ""}
-                onClick={() => act(() => openAnalysis(h.id))}
-              >
-                <Layers3 size={15} />
-                <span>
-                  {h.name}
-                  <small>
-                    {h.candidates}
-                    {t("개 계산 후보")}
-                  </small>
-                </span>
-              </button>
-            ))
-          ) : (
-            <p>
-              {t("첫 분석을 시작하면")} <br />
-              {t("이곳에 기록됩니다.")}
-            </p>
-          )}
-        </div>
+        {historyList}
         <div className="sidebar-footer">
           <ShieldCheck size={17} />
           <div>
@@ -389,6 +522,12 @@ function App() {
             </div>
           </div>
         </header>
+        {history.length > 0 && (
+          <details className="mobile-history">
+            <summary>{t("최근 분석")}</summary>
+            {historyList}
+          </details>
+        )}
         {error && (
           <div className="alert error" role="alert">
             {message(error)}
@@ -905,6 +1044,11 @@ function App() {
                       </a>
                     </div>
                   </div>
+                  <ScoreImport
+                    key={analysis.id}
+                    analysisId={analysis.id}
+                    onImport={imported}
+                  />
                   <div className="results-toolbar">
                     <div className="searchbox">
                       <Search size={16} />
@@ -950,7 +1094,20 @@ function App() {
                     </div>
                   </div>
                   <div className="table-wrap">
-                    <table>
+                    <table
+                      className="residue-results-table"
+                      style={{
+                        width: columnWidths.reduce(
+                          (total, width) => total + width,
+                          0,
+                        ),
+                      }}
+                    >
+                      <colgroup>
+                        {columnWidths.map((width, index) => (
+                          <col key={index} style={{ width }} />
+                        ))}
+                      </colgroup>
                       <thead>
                         <tr>
                           <th>
@@ -979,14 +1136,10 @@ function App() {
                           </th>
                           <th>{t("잔기")}</th>
                           <th>{t("거리")}</th>
-                          {ENGINES.map((e) => (
-                            <th key={e}>
-                              {NAMES[e]}
-                              <small>
-                                {e === "saambe3d"
-                                  ? t("예측 ΔΔG · kcal/mol")
-                                  : units[e]}
-                              </small>
+                          {columns.map((col) => (
+                            <th key={col.label}>
+                              <span title={col.label}>{col.label}</span>
+                              <small>{col.unit ?? t("값마다 단위 표시")}</small>
                             </th>
                           ))}
                           <th>
@@ -1033,28 +1186,80 @@ function App() {
                                 ? "—"
                                 : `${r.distance.toFixed(2)} Å`}
                             </td>
-                            {ENGINES.map((e) => {
-                              const s = r.scores[e];
+                            {columns.map((col) => {
+                              const local = col.engine
+                                ? r.scores[col.engine]
+                                : undefined;
+                              const sources = col.imports.filter(
+                                (source) => source.values[r.key] != null,
+                              );
+                              const localStyle = heatStyle(
+                                view,
+                                local?.value,
+                                local?.unit ?? "",
+                              );
+                              const stacked =
+                                sources.length + Number(!!local) > 1;
+                              const singleStyle =
+                                sources.length && !stacked
+                                  ? heatStyle(
+                                      view,
+                                      sources[0].values[r.key],
+                                      sources[0].unit,
+                                    )
+                                  : localStyle;
                               return (
                                 <td
-                                  key={e}
-                                  className={
-                                    view === "heatmap" && s?.value != null
-                                      ? "heat-cell"
-                                      : ""
-                                  }
-                                  style={
-                                    view === "heatmap" && s?.value != null
-                                      ? {
-                                          background:
-                                            s.value > 0
-                                              ? `rgba(198,147,69,${Math.min(0.4, 0.035 + Math.abs(s.value) / (e === "flex_ddg" ? 20 : 8))})`
-                                              : `rgba(77,128,176,${Math.min(0.4, 0.035 + Math.abs(s.value) / 8)})`,
-                                        }
-                                      : undefined
-                                  }
+                                  key={col.label}
+                                  className="engine-score-cell"
+                                  style={stacked ? undefined : singleStyle}
                                 >
-                                  {scoreCell(s)}
+                                  {(local || !sources.length) && (
+                                    <div
+                                      title={local ? t("로컬 계산") : undefined}
+                                      style={
+                                        sources.length ? localStyle : undefined
+                                      }
+                                    >
+                                      {scoreCell(local)}
+                                      {!col.unit && local?.unit && (
+                                        <small>{local.unit}</small>
+                                      )}
+                                    </div>
+                                  )}
+                                  {sources.map((source) => {
+                                    const value = source.values[r.key];
+                                    return (
+                                      <div
+                                        key={JSON.stringify([
+                                          source.filename,
+                                          source.engine,
+                                        ])}
+                                        style={
+                                          stacked
+                                            ? heatStyle(
+                                                view,
+                                                value,
+                                                source.unit,
+                                              )
+                                            : undefined
+                                        }
+                                      >
+                                        <span
+                                          className={
+                                            value >= 0 ? "positive" : "negative"
+                                          }
+                                          title={`${source.filename} · ${value} ${source.unit}`}
+                                        >
+                                          {value > 0 ? "+" : ""}
+                                          {value.toFixed(2)}
+                                        </span>
+                                        {!col.unit && (
+                                          <small>{source.unit}</small>
+                                        )}
+                                      </div>
+                                    );
+                                  })}
                                 </td>
                               );
                             })}
@@ -1146,8 +1351,12 @@ function App() {
                         {Object.entries(focusedRow.scores).map(([e, s]) => (
                           <details key={e}>
                             <summary>
-                              {NAMES[e]} · {s.completed}/{s.planned}{" "}
-                              {t("완료 ·")} {s.unit || t("결과 대기")}
+                              {NAMES[e]} ·{" "}
+                              {s.value == null
+                                ? t("결과 대기")
+                                : `${s.value} ${s.unit ?? ""}`}
+                              {" · "}
+                              {s.completed}/{s.planned} {t("완료")}
                             </summary>
                             <pre>
                               {JSON.stringify(
@@ -1181,6 +1390,25 @@ function App() {
                             ))}
                           </details>
                         ))}
+                        {columns.flatMap((col) =>
+                          col.imports.map((source) => {
+                            const value = source.values[focusedRow.key];
+                            if (value == null) return null;
+                            return (
+                              <details
+                                key={JSON.stringify([
+                                  source.filename,
+                                  source.engine,
+                                ])}
+                              >
+                                <summary>
+                                  {col.label} · {value} {source.unit}
+                                </summary>
+                                <p>CSV · {source.filename}</p>
+                              </details>
+                            );
+                          }),
+                        )}
                       </>
                     ) : (
                       <p className="muted">

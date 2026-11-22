@@ -6,7 +6,10 @@ export const ENGINES = [
   "saambe3d",
 ] as const;
 export type EngineId = (typeof ENGINES)[number];
+export const RESULT_ENGINES = [...ENGINES, "mcsm_ppi2"] as const;
+export type ResultEngineId = (typeof RESULT_ENGINES)[number];
 export const NAMES: Record<string, string> = {
+  mcsm_ppi2: "mCSM-PPI2",
   foldx: "FoldX",
   evoef: "EvoEF",
   saambe3d: "SAAMBE-3D",
@@ -28,7 +31,13 @@ export type Residue = {
   eligible: boolean;
   selected: boolean;
 };
+export type ImportedDataset = {
+  name: string;
+  sha256: string;
+  series: { engine: string; unit: string; values: Record<string, number> }[];
+};
 export type Analysis = {
+  imports?: ImportedDataset[];
   id: string;
   name: string;
   created: number;

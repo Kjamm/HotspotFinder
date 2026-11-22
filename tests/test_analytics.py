@@ -198,3 +198,39 @@ def test_existing_decimal_binding_scores_tie_at_threshold(client, analysis):
         assert row['scores']['evoef']['rank'] == 1.5
         assert row['scores']['evoef']['top_member']
     assert store.job(job)['result'] == old_results
+
+
+def test_imported_flex_and_mcsm_in_comparisons(client, analysis):
+    rows = [r for r in analysis['rows'] if r['selected']][:2]
+    url = '/api/analyses/' + analysis['id']
+    def upload(name, tool, values, unit, direction='auto'):
+        header = 'Chain,Wild Type,Position,Mutant,Predicted ΔΔG Affinity (kcal/mol),unit\n'
+        text = header + ''.join(f"{r['chain']},{r['name']},{r['number']}{r['icode']},ALA,{v},{unit}\n"
+                                for r, v in zip(rows, values))
+        response = client.post(url + '/imports', json={'name': name, 'content': text, 'engine': tool,
+                                                       'direction': direction})
+        assert response.status_code == 200, response.text
+    upload('demo.csv', 'Flex ddG', [0, 3], 'mixed-score demo')
+    upload('server.csv', 'mCSM-PPI2', [1, -2], 'kcal/mol')
+    report = client.get(url + '/analytics').json()
+    assert set(report['engines']) == {'flex_ddg', 'mcsm_ppi2'}
+    assert report['common_count'] == 2 and report['pairs'][0]['spearman'] == pytest.approx(1)
+    assert report['sensitivity']['flex_ddg']['unit'] == 'mixed-score demo'
+    assert report['rows'][0]['scores']['mcsm_ppi2']['value'] == 2
+    assert report['rows'][0]['scores']['mcsm_ppi2']['rank'] == 1
+    assert all(x['complete_count'] == 2 for x in report['available'] if x['imported'])
+    enqueue_result(analysis, 'flex_ddg', rows[:1], [10])
+    local = client.get(url + '/analytics').json()
+    assert local['common_count'] == 1 and local['sensitivity']['flex_ddg']['unit'] == 'REU'
+    flex = next(x for x in local['available'] if x['id'] == 'flex_ddg')
+    source = next(s['id'] for s in flex['sources'] if s['name'] == 'demo.csv')
+    compare = client.get(url + '/analytics.csv', params={'sources': source})
+    exported = list(csv.DictReader(io.StringIO(compare.text.lstrip('\ufeff'))))
+    assert len(exported) == 4 and {r['source'] for r in exported} == {'demo.csv','server.csv'}
+    normalized = client.post(url + '/imports', json={'name': 'comparison.csv','content':compare.text})
+    assert normalized.status_code == 200
+    series = next(s for s in normalized.json()['series'] if s['engine']=='mcsm_ppi2')
+    assert series['values'][rows[1]['key']] == 2
+    upload('server.csv', 'mcsm_ppi2', [0,-2], 'kcal/mol', direction='weakening_positive')
+    saved = next(d for d in client.get(url).json()['imports'] if d['name']=='server.csv')
+    assert saved['series'][0]['values'][rows[1]['key']] == -2

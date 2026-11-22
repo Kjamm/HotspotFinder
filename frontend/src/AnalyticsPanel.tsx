@@ -3,10 +3,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Download, RefreshCw } from "lucide-react";
 import {
   api,
-  ENGINES,
+  RESULT_ENGINES,
   NAMES,
   type Analysis,
-  type EngineId,
+  type ResultEngineId,
   type Job,
 } from "./types";
 import {
@@ -21,7 +21,7 @@ type Props = {
   jobs: Job[];
   focused: string | null;
   onSelect: (key: string) => void;
-  onThreshold: (engine: EngineId, value: number) => void;
+  onThreshold: (engine: ResultEngineId, value: number) => void;
 };
 const reasons: Record<string, string> = {
   not_calculated: "미계산",
@@ -49,7 +49,7 @@ export default function AnalyticsPanel({
   onThreshold,
 }: Props) {
   const { language, t, message } = useLanguage();
-  const [selected, setSelected] = useState<EngineId[] | null>(null);
+  const [selected, setSelected] = useState<ResultEngineId[] | null>(null);
   const format = useMemo(
     () =>
       (value: number | null, digits = 2) =>
@@ -67,20 +67,28 @@ export default function AnalyticsPanel({
   const [order, setOrder] = useState("mean");
   const [conflictsOnly, setConflictsOnly] = useState(false);
   const [minimumSpread, setMinimumSpread] = useState(0);
-  const [sensitivityEngine, setSensitivityEngine] = useState<EngineId>("foldx");
-  const [previews, setPreviews] = useState<Partial<Record<EngineId, string>>>(
-    {},
-  );
+  const [sensitivityEngine, setSensitivityEngine] =
+    useState<ResultEngineId>("foldx");
+  const [previews, setPreviews] = useState<
+    Partial<Record<ResultEngineId, string>>
+  >({});
   const revision = jobs.map((job) => `${job.id}:${job.status}`).join("|");
   const thresholdRevision = JSON.stringify(analysis.thresholds);
+  const [sourceChoices, setSourceChoices] = useState<Record<string, string>>(
+    {},
+  );
+  useEffect(() => setSourceChoices({}), [analysis.imports]);
   const query = useMemo(() => {
     const params = new URLSearchParams({ top_k: String(topK) });
     if (selected) {
       if (!selected.length) params.append("engines", "");
       selected.forEach((engine) => params.append("engines", engine));
     }
+    Object.values(sourceChoices).forEach((source) =>
+      params.append("sources", source),
+    );
     return params.toString();
-  }, [selected, topK]);
+  }, [selected, topK, sourceChoices]);
   const path = `/analyses/${analysis.id}/analytics?${query}`;
   useEffect(() => {
     let cancelled = false;
@@ -100,7 +108,7 @@ export default function AnalyticsPanel({
     return () => {
       cancelled = true;
     };
-  }, [path, revision, thresholdRevision, retry]);
+  }, [path, revision, thresholdRevision, analysis.imports, retry]);
 
   const engines = selected ?? report?.engines ?? [];
   const rankColumns =
@@ -117,6 +125,9 @@ export default function AnalyticsPanel({
   const sensitivity = currentEngine
     ? report?.sensitivity[currentEngine]
     : undefined;
+  const localThreshold =
+    currentEngine &&
+    !report?.available.find((item) => item.id === currentEngine)?.imported;
   const previewText = currentEngine
     ? (previews[currentEngine] ??
       (sensitivity?.saved_applicable
@@ -371,7 +382,7 @@ export default function AnalyticsPanel({
       <div className="analytics-controls">
         <fieldset>
           <legend>{t("비교 엔진")}</legend>
-          {ENGINES.map((engine) => (
+          {RESULT_ENGINES.map((engine) => (
             <label key={engine}>
               <input
                 type="checkbox"
@@ -399,6 +410,28 @@ export default function AnalyticsPanel({
             </label>
           ))}
         </fieldset>
+        {report?.available
+          .filter((item) => item.sources?.some((source) => source.name))
+          .map((item) => (
+            <label key={item.id}>
+              {item.name} · {t("분석에 사용할 결과")}
+              <select
+                value={item.source}
+                onChange={(event) =>
+                  setSourceChoices((previous) => ({
+                    ...previous,
+                    [item.id]: event.target.value,
+                  }))
+                }
+              >
+                {item.sources.map((source) => (
+                  <option value={source.id} key={source.id}>
+                    {source.name ?? t("로컬 계산")} · {source.unit}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
         <label>
           {t("상위 후보 K")}{" "}
           <input
@@ -648,11 +681,13 @@ export default function AnalyticsPanel({
                       <tr
                         key={row.key}
                         className={row.key === focused ? "row-focused" : ""}
+                        onClick={() => selectResidue(row)}
                       >
                         <td>
                           <button
+                            type="button"
                             className="text-button"
-                            onClick={() => selectResidue(row)}
+                            aria-pressed={row.key === focused}
                           >
                             {comparisonLabel(row)}
                           </button>
@@ -718,7 +753,7 @@ export default function AnalyticsPanel({
                     aria-label={t("민감도 분석 엔진")}
                     value={currentEngine}
                     onChange={(event) =>
-                      setSensitivityEngine(event.target.value as EngineId)
+                      setSensitivityEngine(event.target.value as ResultEngineId)
                     }
                   >
                     {report.engines.map((engine) => (
@@ -801,19 +836,23 @@ export default function AnalyticsPanel({
                           </button>
                         ))}
                       </div>
-                      <button
-                        className="button secondary"
-                        onClick={() => onThreshold(currentEngine, preview)}
-                      >
-                        {t("근거 입력 후 기준 저장")}
-                      </button>
+                      {localThreshold && (
+                        <button
+                          className="button secondary"
+                          onClick={() => onThreshold(currentEngine, preview)}
+                        >
+                          {t("근거 입력 후 기준 저장")}
+                        </button>
+                      )}
                     </>
                   )}
-                  <p className="muted">
-                    {t(
-                      "미리보기 값을 선택한 뒤 기존 판정 기준 양식에서 검증 근거와 함께 저장할 수 있습니다.",
-                    )}
-                  </p>
+                  {localThreshold && (
+                    <p className="muted">
+                      {t(
+                        "미리보기 값을 선택한 뒤 기존 판정 기준 양식에서 검증 근거와 함께 저장할 수 있습니다.",
+                      )}
+                    </p>
+                  )}
                 </div>
               </div>
             </section>

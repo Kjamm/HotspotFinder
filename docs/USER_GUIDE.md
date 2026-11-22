@@ -53,6 +53,21 @@ For existing installations, enter the absolute executable path and any required 
 
 The default is one concurrent job. Adjust **Concurrent jobs** under **Engines** or set the per-job **Time limit (s)** before submission. Selecting SAAMBE-3D locks the standard run to one repeat. For BudeAlaScan, set repeats to one. Submit other engines separately if you want multiple repeats. You can navigate away or close the browser while the local service runs. In **Jobs**, open **Log** for a failed job, resolve the reported issue and retry. Stop the app with Ctrl+C in the launch terminal after jobs finish.
 
+### Import results calculated on a server
+
+Above the residue table, choose the **Calculation tool** (such as Flex ddG), then click **Choose results CSV**. A template is optional. Use a UTF-8 text file with column headers and comma, semicolon or tab separators. For example:
+
+```csv
+residue,ddg
+A:Y105,1.25
+```
+
+Use actual residue identifiers from your analysis. The preview detects common headers. Check the **Residue number or label** and **Score column** selections, or map unfamiliar headers manually. Bare numbers work when they identify a single residue on the scan chains. For ambiguous numbers, include chain and insertion code. Three-letter wild-type names in a separate column are also supported. For multiple tools in one file choose **Use tool column from CSV**. For a tool outside the list choose **Other tool** and enter its name and unit.
+
+Check the score unit and click **Add to results**. A unit in the CSV takes precedence over the fallback unit. Enter final alanine-substitution scores for the same structure, model and partners, with positive values indicating weaker binding. Original Rosetta state energies must first be summarized into one final score per residue. Scores from the same tool share one column. When a residue has both local and imported scores, its cell lists each value and unit. Hover over a score to see its source. Imports are saved with the analysis. Reimporting the same filename replaces its previous dataset after all rows pass validation. The ZIP includes imports as `external_scores.json`. Consensus uses local jobs. **Results analysis** also counts imported scores for supported tools. Each tool uses one comparison source, defaulting to completed local results or the CSV covering the most residues. Switch files with **Comparison source**. A demonstration CSV of averaged scores retains its own unit and should be interpreted as a derived score.
+
+Select **mCSM-PPI2** in the import panel for externally computed results. Its native negative scores indicate weaker binding, so automatic mode reverses the sign for display and ranking. If your file is already normalized, choose **Input score convention → Positive means weaker binding (already normalized)**. [Official mCSM-PPI2 example](https://biosig.lab.uq.edu.au/mcsm_ppi2/results_prediction/example_list)
+
 ## 5. Read the results
 
 - **Heatmap and Table.** A positive score indicates predicted weaker binding after the alanine substitution. A dash means no result is available. Read each column in its own units and compare residues within that column. Switch to **Table** to read the numbers without color. A count such as `2/3` means two of three planned repeats have completed. The displayed mean uses successful repeats, with sample SD from two or more.
@@ -68,6 +83,8 @@ The default is one concurrent job. Adjust **Concurrent jobs** under **Engines** 
 | **Per-residue results → Full archive** | A ZIP with the original and normalized PDBs, residue mapping, analysis settings, results and available job files. |
 
 To trace a score back to the structure, find its original chain, residue number and insertion code in `residue_mapping.csv`. Read the engine chain and number on the same row, then inspect the corresponding `jobs/<job-id>/result.json`. Reopen saved analyses from **Recent analyses**. The default local data directory is `.hotspotfinder/` under the project.
+
+To delete one analysis, select the trash icon next to it under **Recent analyses**. Confirming permanently removes its results, imported scores, and job history. The original PDB and other analyses of that file are preserved. Queued or running jobs must finish or be cancelled first.
 
 ## Troubleshooting
 

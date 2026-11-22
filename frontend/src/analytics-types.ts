@@ -1,4 +1,4 @@
-import type { EngineId } from "./types";
+import type { ResultEngineId } from "./types";
 
 export type ComparisonScore = {
   value: number;
@@ -16,14 +16,14 @@ export type ComparisonRow = {
   number: number;
   icode: string;
   wt: string;
-  scores: Partial<Record<EngineId, ComparisonScore>>;
+  scores: Partial<Record<ResultEngineId, ComparisonScore>>;
   mean_rank: number | null;
   rank_spread: number;
   sign_conflict: boolean;
 };
 export type ComparisonPair = {
-  left: EngineId;
-  right: EngineId;
+  left: ResultEngineId;
+  right: ResultEngineId;
   n: number;
   spearman: number | null;
   reason: string | null;
@@ -46,26 +46,29 @@ export type Sensitivity = {
 };
 export type AnalyticsReport = {
   analysis_id: string;
-  engines: EngineId[];
+  engines: ResultEngineId[];
   available: {
-    id: EngineId;
+    id: ResultEngineId;
     name: string;
     unit: string;
     has_results: boolean;
     complete_count: number;
+    source: string;
+    imported: boolean;
+    sources: { id: string; name: string | null; unit: string }[];
     fingerprint: string | null;
   }[];
   total_count: number;
   common_count: number;
   excluded_count: number;
-  exclusions: Partial<Record<EngineId, Record<string, number>>>;
+  exclusions: Partial<Record<ResultEngineId, Record<string, number>>>;
   top_k: number;
   requested_top_k: number;
   provisional: boolean;
   ranking_reason: string | null;
   rows: ComparisonRow[];
   pairs: ComparisonPair[];
-  sensitivity: Partial<Record<EngineId, Sensitivity>>;
+  sensitivity: Partial<Record<ResultEngineId, Sensitivity>>;
 };
 export const comparisonLabel = (row: ComparisonRow) =>
   `${row.chain.trim() || "∅"}:${row.wt}${row.number}${row.icode}`;

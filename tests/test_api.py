@@ -22,6 +22,51 @@ def test_unknown_and_malformed_requests(client):
     assert client.post('/api/example',headers={'Origin':'https://evil.example'}).status_code==403
     assert client.get('/api/health',headers={'Host':'evil.example'}).status_code==403
 
+
+def test_delete_only_selected_analysis(client, analysis):
+    other = client.post('/api/analyses', json=analysis['input']).json()
+    id_ = analysis['id']
+    job = store.enqueue(id_, 'foldx', {}, 'completed')
+    store.update_job(job, status='failed')
+    job_folder = store.DATA / 'jobs' / job
+    job_folder.mkdir(parents=True)
+    (job_folder / 'error.log').write_text('test log')
+    for item in (id_, other['id']):
+        store.save('score_csv:' + item, 'scores.csv', {'name': 'scores.csv'})
+    url = '/api/analyses/' + id_
+    assert client.delete(url, headers={'X-Hotspot-Client': ''}).status_code == 403
+    assert client.delete(url).status_code == 200
+    assert client.delete(url).status_code == 404
+    assert client.get(url + '/results').status_code == 404
+    assert client.get('/api/jobs/' + job + '/logs').status_code == 404
+    assert not (store.DATA / 'analyses' / id_).exists()
+    assert not job_folder.exists()
+    assert store.listing('score_csv:' + id_) == []
+    assert [a['id'] for a in client.get('/api/analyses').json()] == [other['id']]
+    assert client.get('/api/analyses/' + other['id'] + '/pdb').status_code == 200
+    assert store.listing('score_csv:' + other['id'])
+    assert (store.DATA / 'structures' / analysis['input']['structure_id'] / 'original.pdb').is_file()
+    with pytest.raises(KeyError):
+        store.enqueue(id_, 'foldx', {}, 'late-retry')
+    with pytest.raises(KeyError):
+        store.save('analysis', id_, analysis, analysis_id=id_)
+
+
+@pytest.mark.parametrize('status', ['queued', 'running'])
+def test_delete_waits_for_jobs(client, analysis, status):
+    id_ = analysis['id']
+    job = store.enqueue(id_, 'foldx', {}, 'active')
+    store.update_job(job, status=status)
+    url = '/api/analyses/' + id_
+    assert client.delete(url).status_code == 409
+    assert client.get(url + '/pdb').status_code == 200
+    assert store.job(job)['status'] == status
+    client.post('/api/jobs/' + job + '/cancel')
+    if status == 'running':
+        assert client.delete(url).status_code == 409
+        store.update_job(job, status='cancelled')
+    assert client.delete(url).status_code == 200
+
 def test_unavailable_engines_do_not_make_predictions(client,analysis):
     row=next(r for r in analysis['rows'] if r['selected'])
     response=client.post('/api/analyses/'+analysis['id']+'/run',json={'engines':['foldx'],'residues':[row['key']]})

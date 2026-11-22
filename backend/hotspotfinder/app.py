@@ -12,7 +12,7 @@ import time
 import zipfile
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import List, Optional
+from typing import List, Literal, Optional
 from urllib.parse import urlparse
 
 from fastapi import FastAPI, HTTPException, Request, Query
@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import engines, store, structure, analytics, registry, saambe
+from . import engines, store, structure, analytics, registry, saambe, csv_import
 
 
 @asynccontextmanager
@@ -70,6 +70,18 @@ async def bad_input(request, exc):
 class Upload(BaseModel):
     name: str = Field(min_length=1, max_length=180)
     pdb: str = Field(min_length=1, max_length=20_000_000)
+
+
+class ScoreCSV(BaseModel):
+    name: str = Field(min_length=1, max_length=255)
+    content: str = Field(min_length=1, max_length=2_000_000)
+
+
+class ScoreCSVImport(ScoreCSV):
+    direction: Literal['auto', 'weakening_positive', 'strengthening_positive'] = 'auto'
+    columns: Optional[dict[str, str]] = None
+    engine: str = Field(default='', max_length=80)
+    unit: str = Field(default='', max_length=80)
 
 
 class Selection(BaseModel):
@@ -134,6 +146,10 @@ def example():
 
 @app.post('/api/analyses')
 def create_analysis(body: Selection):
+    return prepare_analysis(body)
+
+
+def prepare_analysis(body, validation=False):
     source = store.get('structure', body.structure_id)
     pdb = (store.DATA / 'structures' / body.structure_id / 'original.pdb').read_text()
     prepared = structure.prepare(pdb, body.model, body.group1, body.group2, body.scan_chains, body.cutoff, body.include_gly)
@@ -142,8 +158,10 @@ def create_analysis(body: Selection):
     folder.mkdir(parents=True)
     (folder / 'normalized.pdb').write_text(prepared.pop('pdb'))
     record = {'id': id_, 'name': source['name'], 'created': time.time(), 'input': body.model_dump(), 'source_sha256': source['sha256'], 'normalized_hash': engines.sha(folder / 'normalized.pdb'), 'thresholds': {}, **prepared}
-    store.save('analysis', id_, record)
+    if validation:
+        record['validation'] = True
     (folder / 'manifest.json').write_text(json.dumps(record, indent=2, ensure_ascii=False))
+    store.save('analysis', id_, record)
     return record
 
 
@@ -154,7 +172,41 @@ def analyses():
 
 @app.get('/api/analyses/{id_}')
 def analysis(id_: str):
-    return store.get('analysis', id_)
+    return {**store.get('analysis', id_), 'imports': csv_import.datasets(id_)}
+
+
+@app.delete('/api/analyses/{id_}')
+def delete_analysis(id_: str):
+    try:
+        store.delete_analysis(id_)
+    except store.AnalysisInUse:
+        raise HTTPException(409, '대기 중이거나 실행 중인 작업이 있습니다. 작업이 끝나거나 취소된 뒤 삭제하세요.')
+    return {'id': id_}
+
+
+@app.post('/api/analyses/{id_}/imports')
+def import_csv(id_: str, body: ScoreCSVImport):
+    return csv_import.import_scores(store.get('analysis', id_), body.name, body.content,
+                                    body.columns, body.engine, body.unit, body.direction)
+
+
+@app.post('/api/analyses/{id_}/imports/preview')
+def preview_csv(id_: str, body: ScoreCSV):
+    store.get('analysis', id_)
+    return csv_import.preview(body.content)
+
+
+@app.get('/api/analyses/{id_}/import-template.csv')
+def import_template(id_: str):
+    record = store.get('analysis', id_)
+    buffer = io.StringIO()
+    writer = csv.writer(buffer)
+    writer.writerow(['chain', 'number', 'icode', 'wt', 'engine', 'value', 'unit'])
+    for row in record['rows']:
+        if row['eligible']:
+            writer.writerow([row['chain'], row['number'], row['icode'], row['wt'], 'flex_ddg', '', 'REU'])
+    return Response('\ufeff' + buffer.getvalue(), media_type='text/csv',
+                    headers={'Content-Disposition': 'attachment; filename="external-scores-template.csv"'})
 
 
 @app.get('/api/analyses/{id_}/pdb')
@@ -279,9 +331,7 @@ def queue_validation(id_):
             return {'jobs': [existing['id']]}
     store.save('engine', id_, config)
     src = example()
-    a = create_analysis(Selection(structure_id=src['id'], group1=['A'], group2=['B'], scan_chains=['A']))
-    a['validation'] = True
-    store.save('analysis', a['id'], a)
+    a = prepare_analysis(Selection(structure_id=src['id'], group1=['A'], group2=['B'], scan_chains=['A']), validation=True)
     residue = next(r for r in a['rows'] if r['selected'])
     return {'jobs': enqueue_tasks(a, config, [residue], 1, 1800, validation=True)}
 
@@ -324,12 +374,7 @@ def job_list(analysis_id: Optional[str] = None):
 
 @app.post('/api/jobs/{id_}/cancel')
 def cancel(id_: str):
-    j = store.job(id_)
-    if j['status'] == 'queued':
-        store.update_job(id_, cancel=1, status='cancelled')
-    elif j['status'] == 'running':
-        store.update_job(id_, cancel=1)
-    return store.job(id_)
+    return store.cancel_job(id_)
 
 
 @app.post('/api/jobs/{id_}/retry')
@@ -384,8 +429,8 @@ def threshold_set(id_: str, body: Threshold):
     if body.value is not None and not completed:
         raise ValueError('해당 엔진의 계산 결과가 나온 뒤 프로토콜에 맞는 판정 기준을 저장하세요.')
     a['thresholds'][body.engine] = {**body.model_dump(), 'fingerprint': completed[-1]['payload']['fingerprint'] if completed else None}
-    store.save('analysis', id_, a)
-    return a
+    store.save('analysis', id_, a, analysis_id=id_)
+    return {**a, 'imports': csv_import.datasets(id_)}
 
 
 def results(id_):
@@ -428,14 +473,16 @@ def results(id_):
 
 
 @app.get('/api/analyses/{id_}/analytics')
-def analysis_analytics(id_: str, engines: Optional[List[str]] = Query(default=None), top_k: int = Query(default=10, ge=1)):
+def analysis_analytics(id_: str, engines: Optional[List[str]] = Query(default=None), top_k: int = Query(default=10, ge=1),
+                       sources: Optional[List[str]] = Query(default=None)):
     selected = [] if engines == [''] else engines
-    return analytics.summarize(id_, results(id_), selected, top_k)
+    return analytics.summarize(id_, results(id_), selected, top_k, csv_import.datasets(id_), sources or ())
 
 
 @app.get('/api/analyses/{id_}/analytics.csv')
-def analysis_analytics_csv(id_: str, engines: Optional[List[str]] = Query(default=None), top_k: int = Query(default=10, ge=1)):
-    report = analysis_analytics(id_, engines, top_k)
+def analysis_analytics_csv(id_: str, engines: Optional[List[str]] = Query(default=None), top_k: int = Query(default=10, ge=1),
+                       sources: Optional[List[str]] = Query(default=None)):
+    report = analysis_analytics(id_, engines, top_k, sources)
     return Response(analytics.comparison_csv(report), media_type='text/csv', headers={'Content-Disposition': 'attachment; filename="comparison.csv"'})
 
 
@@ -469,6 +516,9 @@ def export_zip(id_: str):
         z.writestr('analysis.json', json.dumps(a, ensure_ascii=False, indent=2))
         z.writestr('results.json', json.dumps(results(id_), ensure_ascii=False, indent=2))
         z.writestr('results.csv', csv_data(id_))
+        imported = csv_import.datasets(id_)
+        if imported:
+            z.writestr('external_scores.json', json.dumps(imported, ensure_ascii=False, indent=2))
         mapbuf = io.StringIO()
         fields = ['key', 'chain', 'number', 'icode', 'wt', 'altloc', 'engine_chain', 'engine_number']
         writer = csv.DictWriter(mapbuf, fieldnames=fields, extrasaction='ignore')

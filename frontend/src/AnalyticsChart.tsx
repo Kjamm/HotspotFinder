@@ -13,7 +13,7 @@ import {
   AriaComponent,
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
-import type { EngineId } from "./types";
+import type { ResultEngineId } from "./types";
 
 use([
   ScatterChart,
@@ -28,7 +28,7 @@ use([
 export type ChartDatum = {
   key?: string;
   threshold?: number;
-  pair?: [EngineId, EngineId];
+  pair?: [ResultEngineId, ResultEngineId];
 };
 
 type Props = {
