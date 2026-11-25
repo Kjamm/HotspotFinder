@@ -12,7 +12,7 @@ import numpy as np
 
 from . import registry
 
-UNITS = {'saambe3d': 'kcal/mol', 'foldx': 'kcal/mol', 'evoef': 'EvoEF score', 'budealascan': 'kcal/mol', 'flex_ddg': 'REU'}
+UNITS = {'saambe3d': 'kcal/mol', 'foldx': 'kcal/mol', 'evoef': 'EvoEF score', 'flex_ddg': 'REU'}
 
 
 RESULT_NAMES = {**registry.NAMES, 'mcsm_ppi2': 'mCSM-PPI2'}

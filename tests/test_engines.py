@@ -1,8 +1,7 @@
-import json
 import sqlite3
 import sys
 import pytest
-from hotspotfinder.engines import evoef_score, foldx_score, flex_score, bude_scores, Runner, Cancelled
+from hotspotfinder.engines import evoef_score, foldx_score, flex_score, Runner, Cancelled
 
 def test_evoef_does_not_accept_stability_or_nan():
     assert evoef_score('Binding energy details between chain(s) A and chain(s) B:\nTotal = -37.29\n') == -37.29
@@ -41,15 +40,6 @@ def test_flex_final_checkpoint_only(tmp_path):
 def test_flex_incomplete_final_not_previous_checkpoint(tmp_path):
     p=tmp_path/'ddG.db3';make_flex_db(p,True)
     with pytest.raises(ValueError): flex_score(p)
-
-def test_bude_mapping_units_and_missing(tmp_path):
-    p=tmp_path/'scan.json';p.write_text(json.dumps({'ala_scan':[{'dG':-100,'1':[10,'SER','B',8.368,2,0]}]}))
-    r={'key':'0|X|100|A','engine_chain':'B','engine_number':10,'wt':'S','name':'SER'}
-    result=bude_scores([p],[r])[0]
-    assert result['key']==r['key'] and result['value']==2
-    assert result['raw_unit']=='kJ/mol'
-    with pytest.raises(ValueError): bude_scores([p,p],[r])
-    with pytest.raises(ValueError): bude_scores([p],[{**r,'engine_number':11}])
 
 def test_runner_nonzero_and_cancel(tmp_path):
     runner=Runner(tmp_path)

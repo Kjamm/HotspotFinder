@@ -50,7 +50,6 @@ const units: Record<string, string> = {
   foldx: "kcal/mol",
   evoef: "EvoEF score",
   saambe3d: "kcal/mol",
-  budealascan: "kcal/mol",
   flex_ddg: "REU",
   mcsm_ppi2: "kcal/mol",
 };
@@ -790,9 +789,7 @@ function App() {
                         <small>
                           {e.id === "flex_ddg"
                             ? t("선택 후보 후속 분석")
-                            : e.id === "budealascan"
-                              ? t("선택적 계면 비교")
-                              : t("기본 계면 분석")}
+                            : t("기본 계면 분석")}
                         </small>
                       </div>
                     ))}
@@ -1630,7 +1627,7 @@ function App() {
             </div>
             <p className="muted">
               {t(
-                "FoldX·Rosetta 배포 파일은 각 도구의 이용 조건에 따라 공식 사이트에서 받으세요. BudeAlaScan은 로컬 Docker 이미지 연결을 지원합니다.",
+                "FoldX·Rosetta 배포 파일은 각 도구의 이용 조건에 따라 공식 사이트에서 받으세요.",
               )}
             </p>
           </div>
@@ -1669,7 +1666,7 @@ function App() {
                   </div>
                   <div className="job-description">
                     <strong>
-                      {NAMES[j.engine]}{" "}
+                      {NAMES[j.engine] ?? j.engine}{" "}
                       <span>
                         {j.payload.install
                           ? t("자동 설치")

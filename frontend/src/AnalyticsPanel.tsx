@@ -593,7 +593,7 @@ export default function AnalyticsPanel({
                   <p className="muted">{t("공통 상위 후보가 없습니다.")}</p>
                 )}
               </section>
-              {report.engines.length >= 3 && (
+              {report.engines.length >= 2 && (
                 <section className="analytics-block">
                   <h3>{t("엔진별 순위상관 행렬")}</h3>
                   <p>

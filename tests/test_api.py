@@ -23,6 +23,25 @@ def test_unknown_and_malformed_requests(client):
     assert client.get('/api/health',headers={'Host':'evil.example'}).status_code==403
 
 
+def test_retired_engine_history_can_be_opened_but_not_retried(client, analysis):
+    assert {e['id'] for e in client.get('/api/engines').json()} == {
+        'foldx', 'evoef', 'flex_ddg', 'saambe3d',
+    }
+    retired = 'retired_engine'
+    store.save('engine', retired, {'id': retired, 'status': 'ready'})
+    job = store.enqueue(analysis['id'], retired, {'fingerprint': 'legacy'}, 'legacy-job')
+    store.update_job(job, status='failed')
+    assert client.post('/api/jobs/' + job + '/retry').status_code == 422
+    assert len(store.jobs(analysis['id'])) == 1
+    assert client.get('/api/analyses/' + analysis['id'] + '/results').status_code == 200
+    assert client.get('/api/analyses/' + analysis['id'] + '/analytics').status_code == 200
+    assert retired not in {e['id'] for e in client.get('/api/engines').json()}
+    with pytest.raises(ValueError, match='지원하지 않는'):
+        engines.fingerprint({'id': retired})
+    with pytest.raises(ValueError, match='지원하지 않는'):
+        engines.execute(retired, {}, analysis, [], 1, None)
+
+
 def test_delete_only_selected_analysis(client, analysis):
     other = client.post('/api/analyses', json=analysis['input']).json()
     id_ = analysis['id']

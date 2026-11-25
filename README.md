@@ -34,15 +34,13 @@ Open **계산 엔진** (Calculation engines) and install the tools you want to u
 | FoldX | Select the official archive for your platform | Difference in `AnalyseComplex` interaction energies for the selected partners, in kcal/mol |
 | Flex ddG | Select a Rosetta archive with the executable and database | Change in the bound–unbound score difference between mutant and wild type, in Rosetta energy units (REU) |
 | SAAMBE-3D | Install the isolated CPU environment and regression model | Structure-based prediction of binding ΔΔG, in kcal/mol |
-| BudeAlaScan | Connect Docker and a locally prepared image | Scan score in kJ/mol, also displayed in kcal/mol after division by 4.184 |
 
-End-to-end engine verification is pending for Flex ddG and BudeAlaScan.
+End-to-end engine verification is pending for Flex ddG.
 
 EvoEF needs Git and a C++ compiler. On macOS, install Xcode Command Line Tools. On Ubuntu or WSL2, install Git and `build-essential`. The installer can reuse a matching local source checkout. [Pinned source versions](third_party/sources.json)
 
 For FoldX and Rosetta, obtain an archive from the provider under the applicable terms. The app accepts archives up to 8 GiB compressed and 20 GiB extracted. Use the advanced settings to connect an existing installation or a larger distribution. [FoldX distribution](https://foldxsuite.crg.eu/licensing-and-services) · [Rosetta downloads](https://rosettacommons.org/software/download/)
 
-For BudeAlaScan, prepare a local Docker image with its dependencies, including SCWRL, and the entry point `/root/bin/budeAlaScan.py`. Enter its local `sha256` image ID in the advanced settings. The app runs the test container with networking disabled. [BAlaS installation instructions](https://github.com/wells-wood-research/BAlaS)
 
 ## Analyze a complex
 

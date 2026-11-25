@@ -24,14 +24,12 @@ export default function EngineCard({
   const [path, setPath] = useState(engine.executable);
   const [version, setVersion] = useState(engine.version);
   const [data, setData] = useState(engine.data_dir);
-  const [image, setImage] = useState(engine.image);
   const input = useRef<HTMLInputElement>(null);
   const disabled = busy || active;
   const unchanged =
     path === engine.executable &&
     version === engine.version &&
-    data === engine.data_dir &&
-    image === engine.image;
+    data === engine.data_dir;
   const descriptions = {
     saambe3d: t(
       "두 체인 사이의 결합 ΔΔG를 CPU로 예측합니다. 선택한 잔기를 한 번에 계산하며 설치 후 예제로 검증합니다.",
@@ -45,14 +43,10 @@ export default function EngineCard({
     flex_ddg: t(
       "Rosetta 실행 파일과 database가 포함된 이 컴퓨터용 배포 파일을 선택하세요. 앱이 설치하고 Flex ddG 예제 계산을 진행합니다.",
     ),
-    budealascan: t(
-      "BudeAlaScan이 설치된 로컬 Docker 이미지를 연결하세요. Docker와 SCWRL을 포함한 이미지 준비가 필요합니다.",
-    ),
   };
   const links = {
     foldx: "https://foldxsuite.crg.eu/licensing-and-services",
     flex_ddg: "https://rosettacommons.org/software/download/",
-    budealascan: "https://github.com/wells-wood-research/BAlaS",
   };
 
   return (
@@ -123,11 +117,9 @@ export default function EngineCard({
       <details className="advanced-settings">
         <summary>{t("고급 설정 · 기존 설치 연결")}</summary>
         <label>
-          {engine.id === "budealascan"
-            ? t("Docker 실행 파일 절대 경로")
-            : engine.id === "saambe3d"
-              ? t("전용 Python 실행 파일 절대 경로")
-              : t("실행 파일 절대 경로")}
+          {engine.id === "saambe3d"
+            ? t("전용 Python 실행 파일 절대 경로")
+            : t("실행 파일 절대 경로")}
           <input
             value={path}
             onChange={(event) => setPath(event.target.value)}
@@ -142,37 +134,26 @@ export default function EngineCard({
             placeholder={t("버전 및 소스 revision")}
           />
         </label>
-        {engine.id === "budealascan" ? (
+        {engine.id !== "evoef" && (
           <label>
-            {t("로컬 Docker 이미지 ID")}{" "}
+            {engine.id === "flex_ddg"
+              ? t("Rosetta database 경로")
+              : engine.id === "saambe3d"
+                ? t("SAAMBE-3D 모델과 스크립트 폴더")
+                : t("rotabase 등 데이터 폴더 (선택)")}
             <input
-              value={image}
-              onChange={(event) => setImage(event.target.value)}
-              placeholder="sha256:…"
+              value={data}
+              onChange={(event) => setData(event.target.value)}
+              placeholder="/path/to/data"
             />
           </label>
-        ) : (
-          engine.id !== "evoef" && (
-            <label>
-              {engine.id === "flex_ddg"
-                ? t("Rosetta database 경로")
-                : engine.id === "saambe3d"
-                  ? t("SAAMBE-3D 모델과 스크립트 폴더")
-                  : t("rotabase 등 데이터 폴더 (선택)")}
-              <input
-                value={data}
-                onChange={(event) => setData(event.target.value)}
-                placeholder="/path/to/data"
-              />
-            </label>
-          )
         )}
         <div className="engine-actions">
           <button
             className="button secondary"
             disabled={disabled}
             onClick={() =>
-              onSave({ executable: path, version, data_dir: data, image })
+              onSave({ executable: path, version, data_dir: data })
             }
           >
             {t("설정 저장")}

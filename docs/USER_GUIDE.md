@@ -46,12 +46,11 @@ After **Inspect interface**, use **All residues / manual selection** to include 
 | EvoEF | Choose **Install and validate**. The app compiles the source locally. | Native EvoEF binding score units. |
 | FoldX | Obtain the official distribution for your platform and choose **Install from archive**. | Change in interaction energy for the selected partners, in kcal/mol. |
 | SAAMBE-3D | Choose **Install and validate** to prepare its CPU environment and model. First installation needs internet, Git and a compiler. | Exactly one chain per partner. Selected residues run as a batch with one repeat. Predicted binding ΔΔG in kcal/mol. |
-| BudeAlaScan | In **Advanced settings**, enter the Docker executable and the local image ID for a prepared BudeAlaScan image with SCWRL. Save and run the test calculation. | One scan. The app converts the native kJ/mol score to kcal/mol for display. |
 | Flex ddG | Install from a Rosetta archive containing the executable and database. | Check the residues of interest and use the separate **Flex ddG follow-up** panel. The default ensemble size is 35. Scores are in REU. |
 
-For existing installations, enter the absolute executable path and any required data directory or image ID in advanced settings. Save and run the test calculation. **Ready** means the example input ran and its output could be read. End-to-end engine verification is still pending for Flex ddG and BudeAlaScan. [Installation details and distribution links](../README.md#install-calculation-engines)
+For existing installations, enter the absolute executable path and any required data directory in advanced settings. Save and run the test calculation. **Ready** means the example input ran and its output could be read. End-to-end engine verification is still pending for Flex ddG. [Installation details and distribution links](../README.md#install-calculation-engines)
 
-The default is one concurrent job. Adjust **Concurrent jobs** under **Engines** or set the per-job **Time limit (s)** before submission. Selecting SAAMBE-3D locks the standard run to one repeat. For BudeAlaScan, set repeats to one. Submit other engines separately if you want multiple repeats. You can navigate away or close the browser while the local service runs. In **Jobs**, open **Log** for a failed job, resolve the reported issue and retry. Stop the app with Ctrl+C in the launch terminal after jobs finish.
+The default is one concurrent job. Adjust **Concurrent jobs** under **Engines** or set the per-job **Time limit (s)** before submission. Selecting SAAMBE-3D locks the standard run to one repeat. Submit other engines separately if you want multiple repeats. You can navigate away or close the browser while the local service runs. In **Jobs**, open **Log** for a failed job, resolve the reported issue and retry. Stop the app with Ctrl+C in the launch terminal after jobs finish.
 
 ### Import results calculated on a server
 

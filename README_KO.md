@@ -34,15 +34,13 @@ python3 scripts/launch.py
 | FoldX | 운영체제에 맞는 공식 배포 파일 선택 | 선택한 파트너 간 `AnalyseComplex` 상호작용 에너지의 변이형–야생형 차이(kcal/mol) |
 | Flex ddG | 실행 파일과 데이터베이스가 포함된 Rosetta 배포 파일 선택 | 변이형과 야생형에서 각각 계산한 결합 상태와 분리 상태의 점수 차이를 비교(REU) |
 | SAAMBE-3D | CPU 전용 환경과 회귀 모델 자동 설치 | 복합체 구조로 예측한 결합 자유에너지 변화 ΔΔG(kcal/mol) |
-| BudeAlaScan | Docker와 로컬 이미지 연결 | 스캔 원점수(kJ/mol)를 보존하고 4.184로 나눈 값(kcal/mol)도 표시 |
 
-Flex ddG와 BudeAlaScan은 설치부터 실제 계산까지의 통합 검증이 남아 있습니다.
+Flex ddG는 설치부터 실제 계산까지의 통합 검증이 남아 있습니다.
 
 EvoEF 최초 설치에는 Git과 C++ 컴파일러가 필요합니다. macOS에서는 Xcode Command Line Tools, Linux/WSL에서는 build-essential을 사용합니다. 설치 소스 버전은 [버전 목록](third_party/sources.json)에 기록되어 있습니다. 기존 소스 캐시가 있으면 재사용합니다.
 
 FoldX와 Rosetta는 본인의 이용 조건에 맞는 배포 파일을 공식 사이트에서 받은 뒤 앱에 선택합니다. 앱은 최대 8 GiB 압축 파일, 압축 해제 후 최대 20 GiB를 지원합니다. 현재 OS용 실행 파일이 포함되어야 합니다. 기존 설치와 더 큰 패키지는 고급 설정으로 연결할 수 있습니다. [FoldX 배포·이용 안내](https://foldxsuite.crg.eu/licensing-and-services) · [Rosetta 다운로드·이용 안내](https://rosettacommons.org/software/download/)
 
-BudeAlaScan은 Docker와 SCWRL 등이 포함된 실행 이미지 준비가 필요합니다. 현재 버전에서 BudeAlaScan 이미지 빌드는 수동입니다. 고급 설정에 로컬 `sha256` 이미지 ID를 넣으면 네트워크를 끈 컨테이너로 시험합니다. 컨테이너의 실행 경로는 공식 standalone 설치의 `/root/bin/budeAlaScan.py`를 사용합니다. [공식 BAlaS 소스와 설치 안내](https://github.com/wells-wood-research/BAlaS)
 
 설치와 시험 계산은 작업 화면에서 진행 상황·로그를 확인하고 취소하거나 재시도할 수 있습니다. 시험 계산을 통과하면 해당 도구가 활성화됩니다.
 

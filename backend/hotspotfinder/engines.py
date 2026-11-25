@@ -15,8 +15,8 @@ from pathlib import Path
 
 from . import store
 
-IDS = ('foldx', 'evoef', 'budealascan', 'flex_ddg')
-NAMES = dict(zip(IDS, ('FoldX', 'EvoEF', 'BudeAlaScan', 'Flex ddG')))
+IDS = ('foldx', 'evoef', 'flex_ddg')
+NAMES = dict(zip(IDS, ('FoldX', 'EvoEF', 'Flex ddG')))
 PROTOCOL = Path(__file__).parent / 'protocols/flex-ddg.xml'
 
 
@@ -41,6 +41,8 @@ def binding_difference(mutant, wild_type):
 
 
 def fingerprint(config):
+    if config['id'] not in IDS:
+        raise ValueError('지원하지 않는 계산 엔진입니다.')
     payload = {k: v for k, v in config.items() if k not in ('status', 'validation', 'fingerprint', 'error')}
     path = Path(config.get('executable', ''))
     if not path.is_file():
@@ -55,10 +57,6 @@ def fingerprint(config):
     if config['id'] in ('evoef', 'foldx'):
         files = sorted(library.rglob('*')) if config['id'] == 'evoef' else sorted(library.glob('*.txt'))
         payload['library_hashes'] = {str(f.relative_to(library)): sha(f) for f in files if f.is_file()}
-    if config['id'] == 'budealascan':
-        image = config.get('image', '')
-        if not re.fullmatch(r'sha256:[0-9a-f]{64}', image):
-            raise ValueError('Docker image inspect로 확인한 로컬 sha256 이미지 ID를 입력하세요.')
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
@@ -187,43 +185,14 @@ def flex_score(path):
     return mut - wt, {'states': v, 'score_function': fn, 'checkpoint_index': checkpoint, 'wt_binding': wt, 'mutant_binding': mut}
 
 
-def bude_scores(files, residues):
-    lookup = {(r['engine_chain'], r['engine_number']): r for r in residues}
-    results = {}
-    for path in files:
-        content = json.loads(Path(path).read_text())
-        if len(content['ala_scan']) != 1:
-            raise ValueError('BudeAlaScan 단일 모델 결과만 지원합니다.')
-        for key, row in content['ala_scan'][0].items():
-            if key == 'dG':
-                continue
-            residue = lookup.get((str(row[2]), int(row[0])))
-            if residue:
-                if row[1] not in (residue['wt'], residue['name']):
-                    raise ValueError('BudeAlaScan WT 잔기 매핑이 일치하지 않습니다.')
-                if residue['key'] in results:
-                    raise ValueError('BudeAlaScan 중복 잔기 출력입니다.')
-                raw = finite(row[3])
-                results[residue['key']] = {'key': residue['key'], 'value': raw / 4.184, 'unit': 'kcal/mol', 'raw_value': raw, 'raw_unit': 'kJ/mol', 'conversion': 'mutant_minus_wt; kJ/mol / 4.184'}
-    if set(results) != {r['key'] for r in residues}:
-        raise ValueError('BudeAlaScan 결과에 요청한 잔기가 누락되었습니다.')
-    return list(results.values())
-
-
 def execute(engine, config, analysis, residues, repeat, runner, smoke=False):
+    if engine not in IDS:
+        raise ValueError('지원하지 않는 계산 엔진입니다.')
     directory = runner.directory
     source = store.DATA / 'analyses' / analysis['id'] / 'normalized.pdb'
     shutil.copyfile(source, directory / 'input.pdb')
     exe, groups = config['executable'], analysis['groups']
     split = ','.join(''.join(g) for g in groups)
-    if engine == 'budealascan':
-        name = 'hotspot-' + (runner.job_id or store.uid())
-        args = [exe, 'run', '--pull=never', '--rm', '--network=none', '--cpus=1', '--name', name, '-e', 'MPLBACKEND=Agg', '-v', f'{directory}:/work', '-w', '/work', '--entrypoint', '/root/bin/budeAlaScan.py', config['image'], 'scan', '-p', 'input.pdb', '-r', *groups[0], '-l', *groups[1], '-t']
-        try:
-            runner.run(args)
-        finally:
-            subprocess.run([exe, 'rm', '-f', name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20)
-        return bude_scores(list(directory.glob('replot/*_scan*.json')), residues)
     residue = residues[0]
     c, n, wt = residue['engine_chain'], residue['engine_number'], residue['wt']
     if engine == 'evoef':

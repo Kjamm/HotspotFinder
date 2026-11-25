@@ -1,7 +1,6 @@
 export const ENGINES = [
   "foldx",
   "evoef",
-  "budealascan",
   "flex_ddg",
   "saambe3d",
 ] as const;
@@ -13,7 +12,6 @@ export const NAMES: Record<string, string> = {
   foldx: "FoldX",
   evoef: "EvoEF",
   saambe3d: "SAAMBE-3D",
-  budealascan: "BudeAlaScan",
   flex_ddg: "Flex ddG",
 };
 export type Residue = {

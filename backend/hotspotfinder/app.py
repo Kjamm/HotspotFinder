@@ -298,11 +298,9 @@ def enqueue_tasks(a, config, residues, repeats, timeout, validation=False):
         raise ValueError('선택한 구조에 주사슬 원자 누락이 있습니다. 구조를 먼저 수선하세요.')
     fp = registry.fingerprint(config)
     id_ = config['id']
-    if id_ == 'budealascan' and repeats != 1:
-        raise ValueError('BudeAlaScan은 단일 scan으로 실행하세요.')
     if id_ == 'saambe3d':
         saambe.validate(a['groups'], repeats)
-    work = [residues] if id_ in ('budealascan', 'saambe3d') else [[r] for r in residues]
+    work = [residues] if id_ == 'saambe3d' else [[r] for r in residues]
     ids = []
     for subset in work:
         for repeat in range(1, repeats + 1):
@@ -357,8 +355,6 @@ def run(id_: str, body: Run):
         # Validate everything before registering any tasks.
         if a['blocking_hetero'] or any('주사슬 원자 누락' in r['warnings'] for r in a['mapping']):
             raise ValueError('지원하지 않는 보조인자 또는 주사슬 누락이 있습니다.')
-        if 'budealascan' in body.engines and body.repeats != 1:
-            raise ValueError('BudeAlaScan은 반복 수 1로 별도 실행하세요.')
         if 'saambe3d' in body.engines:
             saambe.validate(a['groups'], body.repeats)
         jobs = []
@@ -380,6 +376,8 @@ def cancel(id_: str):
 @app.post('/api/jobs/{id_}/retry')
 def retry(id_: str):
     j = store.job(id_)
+    if j['engine'] not in registry.IDS:
+        raise ValueError('지원하지 않는 계산 엔진입니다.')
     if j['status'] not in ('failed', 'cancelled'):
         raise HTTPException(409, '실패하거나 취소한 작업만 재시도할 수 있습니다.')
     if j['pid']:
