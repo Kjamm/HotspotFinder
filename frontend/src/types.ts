@@ -32,6 +32,7 @@ export type Residue = {
 export type ImportedDataset = {
   name: string;
   sha256: string;
+  skipped_count?: number;
   series: { engine: string; unit: string; values: Record<string, number> }[];
 };
 export type Analysis = {

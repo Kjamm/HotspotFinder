@@ -14,7 +14,13 @@ const fields = {
 };
 type Field = keyof typeof fields;
 type Columns = Partial<Record<Field, string>>;
-type Preview = { headers: string[]; columns: Columns; sample: string[][] };
+type Preview = {
+  headers: string[];
+  columns: Columns;
+  sample: string[][];
+  engine?: string;
+  unit?: string;
+};
 type Source = { name: string; content: string; preview: Preview };
 
 export default function ScoreImport({
@@ -62,6 +68,11 @@ export default function ScoreImport({
       const data = await api<Preview>(path + "/preview", "POST", body);
       setSource({ ...body, preview: data });
       setColumns(data.columns);
+      if (!engine && !data.columns.engine && data.engine) {
+        setEngine(data.engine);
+        setUnit(data.unit ?? "");
+        setDirection("auto");
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -225,6 +236,11 @@ export default function ScoreImport({
               </div>
             </details>
             <p>{t("동일한 파일명은 기존 외부 결과를 교체합니다.")}</p>
+            <p>
+              {t(
+                "분석 대상 밖의 체인은 구조와 잔기가 일치할 때 제외하고, 가져온 후 제외 개수를 표시합니다.",
+              )}
+            </p>
             <label>
               {t("입력 점수의 부호")}
               <select

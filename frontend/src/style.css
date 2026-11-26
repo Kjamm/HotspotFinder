@@ -930,6 +930,14 @@ th small {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.residue-results-table th {
+  vertical-align: top;
+}
+.residue-results-table th small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .residue-results-table small {
   white-space: normal;
   overflow-wrap: anywhere;

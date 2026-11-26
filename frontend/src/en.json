@@ -418,5 +418,7 @@
   "선택한 결과 파일을 다시 확인하세요.": "Check the selected comparison source.",
   "입력 점수의 부호 방향을 확인하세요.": "Check the input score convention.",
   "FoldX·Rosetta 배포 파일은 각 도구의 이용 조건에 따라 공식 사이트에서 받으세요.": "Download FoldX and Rosetta from their official sites under the applicable terms.",
-  "지원하지 않는 계산 엔진입니다.": "This calculation engine is not supported."
+  "지원하지 않는 계산 엔진입니다.": "This calculation engine is not supported.",
+  "외부 점수 {0}개를 불러왔습니다. 분석 대상 밖의 체인 결과 {1}개를 제외했습니다.": "Imported {0} external scores. Excluded {1} results from chains outside the analysis scope.",
+  "분석 대상 밖의 체인은 구조와 잔기가 일치할 때 제외하고, 가져온 후 제외 개수를 표시합니다.": "Results from chains outside the analysis scope are excluded only when their residues match the structure. The excluded count is shown after import."
 }

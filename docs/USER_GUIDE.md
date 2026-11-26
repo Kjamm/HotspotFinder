@@ -65,6 +65,8 @@ Use actual residue identifiers from your analysis. The preview detects common he
 
 Check the score unit and click **Add to results**. A unit in the CSV takes precedence over the fallback unit. Enter final alanine-substitution scores for the same structure, model and partners, with positive values indicating weaker binding. Original Rosetta state energies must first be summarized into one final score per residue. Scores from the same tool share one column. When a residue has both local and imported scores, its cell lists each value and unit. Hover over a score to see its source. Imports are saved with the analysis. Reimporting the same filename replaces its previous dataset after all rows pass validation. The ZIP includes imports as `external_scores.json`. Consensus uses local jobs. **Results analysis** also counts imported scores for supported tools. Each tool uses one comparison source, defaulting to completed local results or the CSV covering the most residues. Switch files with **Comparison source**. A demonstration CSV of averaged scores retains its own unit and should be interpreted as a derived score.
 
+Native mCSM-PPI2 CSV headers such as `res-number` and `mcsm-ppi2-prediction` are detected automatically. When no tool is selected, this format also selects mCSM-PPI2 and kcal/mol. Results on partner chains outside the selected scan chains are excluded only after their residue identities match the structure, and the import confirmation reports their count. Unknown or mismatched residues reject the import.
+
 Select **mCSM-PPI2** in the import panel for externally computed results. Its native negative scores indicate weaker binding, so automatic mode reverses the sign for display and ranking. If your file is already normalized, choose **Input score convention → Positive means weaker binding (already normalized)**. [Official mCSM-PPI2 example](https://biosig.lab.uq.edu.au/mcsm_ppi2/results_prediction/example_list)
 
 ## 5. Read the results
@@ -77,7 +79,7 @@ Select **mCSM-PPI2** in the import panel for externally computed results. Its na
 
 | Action | What you receive |
 | --- | --- |
-| **Per-residue results → CSV** | `hotspots.csv`, with a row per residue and engine. Includes units, repeat counts, status and threshold support, including rows for engines without scores. |
+| **Per-residue results → CSV** | `hotspots.csv`, with a row per residue, engine and result source. Includes local and imported scores, units, repeat counts, status and threshold support, including rows for engines without scores. The source and score direction are recorded. If the same engine has several sources, select one source before reimporting. |
 | **Results analysis → Comparison CSV** | The current comparison of shared completed residues, including ranks, SD and configuration fingerprints. The link appears when the comparison has shared results. |
 | **Per-residue results → Full archive** | A ZIP with the original and normalized PDBs, residue mapping, analysis settings, results and available job files. |
 

@@ -491,13 +491,31 @@ def get_results(id_: str):
 
 def csv_data(id_):
     buf = io.StringIO()
-    fields = ['chain', 'number', 'icode', 'wt', 'engine', 'value', 'unit', 'sd', 'completed', 'planned', 'status', 'support']
+    fields = ['chain', 'number', 'icode', 'wt', 'engine', 'value', 'unit', 'sd', 'completed', 'planned', 'status', 'support', 'source', 'score_direction']
     writer = csv.DictWriter(buf, fieldnames=fields)
     writer.writeheader()
+    imported = {}
+    for dataset in csv_import.datasets(id_):
+        for series in dataset['series']:
+            engine = analytics.result_engine(series['engine']) or series['engine']
+            for key, value in series['values'].items():
+                imported.setdefault((key, engine), []).append({
+                    'value': value, 'unit': series['unit'], 'source': dataset['name'],
+                    'status': 'succeeded', 'completed': 1, 'planned': 1,
+                })
+    engines_to_export = list(dict.fromkeys([*registry.IDS, *(engine for _, engine in imported)]))
     for r in results(id_)['rows']:
-        for e in registry.IDS:
+        for e in engines_to_export:
             s = r['scores'].get(e, {})
-            writer.writerow({**{k: r[k] for k in ('chain', 'number', 'icode', 'wt')}, 'engine': e, **{k: s.get(k) for k in ('value', 'unit', 'sd', 'completed', 'planned', 'support')}, 'status': '/'.join(s.get('statuses', ['not_selected']))})
+            identity = {**{k: r[k] for k in ('chain', 'number', 'icode', 'wt')},
+                        'engine': e, 'score_direction': 'weakening_positive'}
+            external = imported.get((r['key'], e), [])
+            if s or not external:
+                writer.writerow({**identity, **{k: s.get(k) for k in ('value', 'unit', 'sd', 'completed', 'planned', 'support')},
+                                 'source': 'local' if e in registry.IDS else '',
+                                 'status': '/'.join(s.get('statuses', ['not_selected']))})
+            for values in external:
+                writer.writerow({**identity, **values})
     return '\ufeff' + buf.getvalue()
 
 

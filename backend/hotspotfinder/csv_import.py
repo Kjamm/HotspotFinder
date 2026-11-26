@@ -12,8 +12,8 @@ from .structure import AA
 
 
 ALIASES = {
-    'number': ('number', 'residue', 'residue_id', 'residue_number', 'resnum', 'resid', 'resno', 'residue_index', 'resseq', 'position', 'site', 'pdb_residue', '잔기', '잔기번호', '위치'),
-    'value': ('value', 'score', 'ddg', 'ΔΔG', 'delta_delta_g', 'ddg_bind', 'binding_ddg', 'ddg_mean', 'mean_ddg', 'mean', 'Predicted ΔΔG Affinity (kcal/mol)', 'Predicted ΔΔG (kcal/mol)', 'Predicted Affinity Change (kcal/mol)', '점수', '평균', '결합변화량'),
+    'number': ('number', 'residue', 'residue_id', 'residue_number', 'resnum', 'res-number', 'resid', 'resno', 'residue_index', 'resseq', 'position', 'site', 'pdb_residue', '잔기', '잔기번호', '위치'),
+    'value': ('value', 'score', 'mcsm-ppi2-prediction', 'ddg', 'ΔΔG', 'delta_delta_g', 'ddg_bind', 'binding_ddg', 'ddg_mean', 'mean_ddg', 'mean', 'Predicted ΔΔG Affinity (kcal/mol)', 'Predicted ΔΔG (kcal/mol)', 'Predicted Affinity Change (kcal/mol)', '점수', '평균', '결합변화량'),
     'chain': ('chain', 'chain_id', 'pdb_chain', '체인'),
     'icode': ('icode', 'insertion_code', 'inscode', '삽입코드'),
     'wt': ('wt', 'wild_type', 'resname', 'wildtype_residue', '야생형'),
@@ -56,6 +56,12 @@ def detect(headers):
     return mapping
 
 
+def native_defaults(headers):
+    if any(normalized(h) == 'mcsmppi2prediction' for h in headers):
+        return {'engine': 'mcsm_ppi2', 'unit': 'kcal/mol'}
+    return {}
+
+
 def preview(content):
     try:
         reader = table(content)
@@ -64,7 +70,7 @@ def preview(content):
             if None in row or None in row.values():
                 raise ValueError(f'CSV {reader.line_num}행의 열 개수가 헤더와 다릅니다.')
             sample.append([row[h] for h in reader.fieldnames])
-        return {'headers': reader.fieldnames, 'columns': detect(reader.fieldnames), 'sample': sample}
+        return {'headers': reader.fieldnames, 'columns': detect(reader.fieldnames), 'sample': sample, **native_defaults(reader.fieldnames)}
     except csv.Error as exc:
         raise ValueError('CSV 따옴표와 구분 기호를 확인하세요.') from exc
 
@@ -95,10 +101,18 @@ def import_scores(analysis, name, content, columns=None, engine='', unit='', dir
     sites = defaultdict(list)
     for residue in analysis['rows']:
         sites[residue['number']].append(residue)
+    outside_sites = defaultdict(list)
+    scan_keys = {r['key'] for r in analysis['rows']}
+    scan_chains = {r['chain'].strip() for r in analysis['rows']}
+    for residue in analysis.get('mapping', []):
+        if residue['key'] not in scan_keys:
+            outside_sites[residue['number']].append(residue)
+    skipped = 0
     groups = {}
     source_tools = set()
     try:
         reader = table(content)
+        defaults = native_defaults(reader.fieldnames)
         mapping = detect(reader.fieldnames) if columns is None else columns
         if (not {'number', 'value'} <= mapping.keys() or not mapping.keys() <= ALIASES.keys()
                 or not set(mapping.values()) <= set(reader.fieldnames)
@@ -123,17 +137,25 @@ def import_scores(analysis, name, content, columns=None, engine='', unit='', dir
                     raise ValueError()
             except ValueError:
                 raise ValueError(f'CSV {line}행의 잔기 번호 또는 점수가 유효하지 않습니다.') from None
-            residue = match_residue(row, sites, line)
             if meta.get('mutant', 'A').upper() not in ('A', 'ALA'):
                 raise ValueError(f'CSV {line}행은 알라닌 치환 결과여야 합니다.')
+            site = SITE.fullmatch(row['number'].strip())
+            chain = row.get('chain', '').strip() or (site['chain'] if site else None)
+            if chain is not None and chain not in scan_chains:
+                match_residue(row, outside_sites, line)
+                skipped += 1
+                continue
+            residue = match_residue(row, sites, line)
             source_tool = row.get('engine', '').strip()
             if source_tool and engine:
                 source_tools.add(source_tool.casefold())
                 if len(source_tools) > 1:
                     raise ValueError('여러 도구가 포함된 파일입니다. 계산 도구에서 CSV의 도구 열 사용을 선택하세요.')
-            tool = engine.strip() or source_tool
+            tool = engine.strip() or source_tool or defaults.get('engine', '')
             # Preserve supplied units. An entered unit is a fallback, never a conversion.
             score_unit = row.get('unit', '').strip() or unit.strip()
+            if not score_unit and analytics.result_engine(tool) == defaults.get('engine'):
+                score_unit = defaults.get('unit', '')
             if not tool or not score_unit or max(len(tool), len(score_unit)) > 80:
                 raise ValueError(f'CSV {line}행의 엔진 이름과 단위를 확인하세요.')
             series = groups.setdefault(tool, {'engine': tool, 'unit': score_unit, 'values': {}})
@@ -151,6 +173,6 @@ def import_scores(analysis, name, content, columns=None, engine='', unit='', dir
     if not groups:
         raise ValueError('CSV에 불러올 완료 점수가 없습니다.')
     dataset = {'name': name, 'sha256': hashlib.sha256(content.encode()).hexdigest(),
-               'series': list(groups.values())}
+               'series': list(groups.values()), 'skipped_count': skipped}
     store.save('score_csv:' + analysis['id'], name, dataset, analysis_id=analysis['id'])
     return dataset

@@ -328,7 +328,16 @@ function App() {
       };
     });
     setNotice(
-      `외부 점수 ${dataset.series.reduce((n, series) => n + Object.keys(series.values).length, 0)}개를 불러왔습니다.`,
+      dataset.skipped_count
+        ? t(
+            "외부 점수 {0}개를 불러왔습니다. 분석 대상 밖의 체인 결과 {1}개를 제외했습니다.",
+            dataset.series.reduce(
+              (n, series) => n + Object.keys(series.values).length,
+              0,
+            ),
+            dataset.skipped_count,
+          )
+        : `외부 점수 ${dataset.series.reduce((n, series) => n + Object.keys(series.values).length, 0)}개를 불러왔습니다.`,
     );
   };
   const scoreCell = (s: Score | undefined) =>
@@ -1094,7 +1103,8 @@ function App() {
                     <table
                       className="residue-results-table"
                       style={{
-                        width: columnWidths.reduce(
+                        width: "100%",
+                        minWidth: columnWidths.reduce(
                           (total, width) => total + width,
                           0,
                         ),
@@ -1136,7 +1146,9 @@ function App() {
                           {columns.map((col) => (
                             <th key={col.label}>
                               <span title={col.label}>{col.label}</span>
-                              <small>{col.unit ?? t("값마다 단위 표시")}</small>
+                              <small title={col.unit ?? t("값마다 단위 표시")}>
+                                {col.unit ?? t("값마다 단위 표시")}
+                              </small>
                             </th>
                           ))}
                           <th>
