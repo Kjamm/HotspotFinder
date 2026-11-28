@@ -22,7 +22,7 @@ The launcher installs Python dependencies in the project's `.venv/` and builds t
 | Linux | Run the command in a Linux terminal and install engine binaries for your CPU architecture. |
 | Windows | Run the command in an Ubuntu terminal under WSL2. Install the Linux engines inside WSL2 and open the app in your Windows browser. |
 
-End-to-end platform verification currently covers macOS on Apple Silicon. Linux and WSL2 have launch paths but still await end-to-end verification.
+End-to-end platform verification covers macOS on Apple Silicon. User-reported Windows verification, recorded on 2026-11-28, confirms normal operation of the app and the EvoEF and SAAMBE-3D engines. FoldX and Flex ddG were excluded from that Windows check and remain unverified on Windows. The Windows launch instructions use WSL2. Standalone Linux end-to-end verification remains pending.
 
 ## Install calculation engines
 
@@ -35,7 +35,7 @@ Open **계산 엔진** (Calculation engines) and install the tools you want to u
 | Flex ddG | Select a Rosetta archive with the executable and database | Change in the bound–unbound score difference between mutant and wild type, in Rosetta energy units (REU) |
 | SAAMBE-3D | Install the isolated CPU environment and regression model | Structure-based prediction of binding ΔΔG, in kcal/mol |
 
-End-to-end engine verification is pending for Flex ddG.
+End-to-end engine verification is pending for Flex ddG. Windows verification also remains pending for FoldX.
 
 EvoEF needs Git and a C++ compiler. On macOS, install Xcode Command Line Tools. On Ubuntu or WSL2, install Git and `build-essential`. The installer can reuse a matching local source checkout. [Pinned source versions](third_party/sources.json)
 

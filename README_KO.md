@@ -22,7 +22,7 @@ python3 scripts/launch.py
 | Linux | Linux 터미널에서 실행하고 CPU 아키텍처에 맞는 엔진 바이너리를 설치합니다. |
 | Windows | WSL2의 Ubuntu 터미널에서 실행합니다. 엔진은 WSL2 안에 Linux용으로 설치하고 화면은 Windows 브라우저에서 엽니다. |
 
-현재 설치부터 계산까지 검증된 플랫폼은 Apple Silicon 기반 macOS입니다. Linux와 WSL2는 실행 경로를 제공하며 전체 동작 검증은 남아 있습니다.
+Apple Silicon 기반 macOS에서 설치부터 계산까지 검증했습니다. 2026-11-28에 전달받은 사용자 검증 결과로 Windows에서도 앱과 EvoEF·SAAMBE-3D의 정상 동작을 확인했습니다. FoldX와 Flex ddG는 이번 Windows 검증에서 제외되어 해당 환경의 검증이 남아 있습니다. Windows 실행 안내는 WSL2를 기준으로 합니다. 독립 Linux 환경의 전체 동작 검증은 남아 있습니다.
 
 ## 계산 도구 설치
 
@@ -35,7 +35,7 @@ python3 scripts/launch.py
 | Flex ddG | 실행 파일과 데이터베이스가 포함된 Rosetta 배포 파일 선택 | 변이형과 야생형에서 각각 계산한 결합 상태와 분리 상태의 점수 차이를 비교(REU) |
 | SAAMBE-3D | CPU 전용 환경과 회귀 모델 자동 설치 | 복합체 구조로 예측한 결합 자유에너지 변화 ΔΔG(kcal/mol) |
 
-Flex ddG는 설치부터 실제 계산까지의 통합 검증이 남아 있습니다.
+Flex ddG는 설치부터 실제 계산까지의 통합 검증이 남아 있습니다. Windows에서는 FoldX 검증도 남아 있습니다.
 
 EvoEF 최초 설치에는 Git과 C++ 컴파일러가 필요합니다. macOS에서는 Xcode Command Line Tools, Linux/WSL에서는 build-essential을 사용합니다. 설치 소스 버전은 [버전 목록](third_party/sources.json)에 기록되어 있습니다. 기존 소스 캐시가 있으면 재사용합니다.
 

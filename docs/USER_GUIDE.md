@@ -14,7 +14,7 @@ python3 scripts/launch.py
 
 Leave the terminal open. If the browser does not open automatically, open the [local app](http://127.0.0.1:8765/). Choose **English** in the top bar to match the labels in this guide. The browser remembers your choice.
 
-On macOS you can also double-click `HotspotFinder.command`. On Linux, launch from a terminal. On Windows, run the command and install engines inside Ubuntu on WSL2, then open the local app in your Windows browser. End-to-end platform testing currently covers Apple Silicon macOS.
+On macOS you can also double-click `HotspotFinder.command`. On Linux, launch from a terminal. On Windows, run the command and install engines inside Ubuntu on WSL2, then open the local app in your Windows browser. End-to-end platform testing covers Apple Silicon macOS. User-reported verification recorded on 2026-11-28 also confirms normal operation on Windows, including EvoEF and SAAMBE-3D. FoldX and Flex ddG were excluded from the Windows check. Standalone Linux end-to-end testing remains pending.
 
 ## 2. Run your first analysis with 1JTG
 

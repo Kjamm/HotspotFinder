@@ -14,7 +14,7 @@ python3 scripts/launch.py
 
 실행한 터미널을 열어 두세요. 브라우저가 자동으로 열리지 않으면 [로컬 앱](http://127.0.0.1:8765/)에 접속하세요. 상단에서 **한국어**를 선택하면 이 가이드와 같은 메뉴명이 표시됩니다. 마지막으로 선택한 언어는 브라우저에 저장됩니다.
 
-macOS에서는 `HotspotFinder.command`를 더블클릭해도 됩니다. Linux에서는 터미널에서 실행하세요. Windows에서는 WSL2의 Ubuntu 터미널에서 앱을 실행하고 엔진도 Ubuntu 안에 설치한 뒤 Windows 브라우저로 접속하세요. 현재 설치부터 분석까지 검증한 환경은 Apple Silicon Mac입니다.
+macOS에서는 `HotspotFinder.command`를 더블클릭해도 됩니다. Linux에서는 터미널에서 실행하세요. Windows에서는 WSL2의 Ubuntu 터미널에서 앱을 실행하고 엔진도 Ubuntu 안에 설치한 뒤 Windows 브라우저로 접속하세요. Apple Silicon Mac에서 설치부터 분석까지 검증했습니다. 2026-11-28에 전달받은 사용자 검증 결과로 Windows에서도 EvoEF·SAAMBE-3D를 포함한 앱의 정상 동작을 확인했습니다. FoldX와 Flex ddG는 이번 Windows 검증에서 제외되었습니다. 독립 Linux 환경의 전체 동작 검증은 남아 있습니다.
 
 ## 2. 1JTG 예제로 첫 결과 얻기
 
