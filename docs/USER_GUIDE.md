@@ -2,6 +2,8 @@
 
 **English** · [한국어](USER_GUIDE_KO.md) · [Project README](../README.md)
 
+[Development notes (Korean)](DEVELOPMENT_NOTES.md)
+
 Start with the bundled 1JTG complex to learn the workflow. You can inspect the interface and explore the 3D structure as soon as the app opens. To see a predicted score, install one engine and run a calculation. To compare predictions, run a second engine on the same residues.
 
 ## 1. Launch the app

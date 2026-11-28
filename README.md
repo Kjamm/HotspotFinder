@@ -6,6 +6,8 @@ HotspotFinder identifies protein–protein interfaces in a PDB complex and compa
 
 **[Step-by-step user guide](docs/USER_GUIDE.md)**
 
+[Development notes (Korean)](docs/DEVELOPMENT_NOTES.md) — implementation issues, solutions, testing, project structure, execution units, and design decisions.
+
 ## Quick start
 
 Download the repository and run the following command from its root directory. A fresh checkout needs Python 3 with `venv` and `pip`, Node.js with npm, and an internet connection to download dependencies.
@@ -71,7 +73,7 @@ Choose one chain per binding partner. SAAMBE-3D processes the selected residues 
 
 Under **결과 해석** (Results analysis), every engine with completed results is selected by default. Use the checkboxes to change the comparison. The statistics use residues with all planned repeats completed under the latest settings for every selected engine. Expand the exclusion summary to see which results were left out and why.
 
-- **Score agreement.** The scatterplot shows each engine's scores in its own units. Spearman's ρ summarizes rank agreement on shared residues. Selecting three or more engines also displays a correlation matrix.
+- **Score agreement.** The scatterplot shows each engine's scores in its own units. Spearman's ρ summarizes rank agreement on shared residues. Selecting two or more engines also displays a correlation matrix.
 - **Top candidates.** Set the number of candidates (*K*) to see the shared residues and the Jaccard index (intersection size divided by union size). All ties at the cutoff are included.
 - **Residue ranking.** The app ranks residues by descending score within each engine and averages the ranks with equal weight. Filter by rank spread or disagreement in sign, then select a residue to inspect its structure and scores.
 - **Threshold sensitivity.** Enter a positive threshold to preview which residues meet or exceed it. To use the threshold for consensus, enter the supporting evidence and save it.
