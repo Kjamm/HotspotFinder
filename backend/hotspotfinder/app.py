@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import engines, store, structure, analytics, registry, saambe, csv_import
+from . import engines, store, structure, analytics, registry, saambe, csv_import, demo
 
 
 @asynccontextmanager
@@ -144,12 +144,26 @@ def example():
     return upload(Upload(name='1JTG_AB.pdb', pdb=(store.ROOT / 'examples/1JTG_AB.pdb').read_text()))
 
 
+@app.post('/api/demo')
+def open_demo():
+    # A demo is a local copy. Reopening it must preserve edits and imports.
+    with store.lock_engines(['demo-1JDH']):
+        for record in store.listing('analysis'):
+            if record.get('demo') == '1JDH':
+                return {'id': record['id']}
+        folder = store.ROOT / 'examples' / '1JDH'
+        snapshot = json.loads((folder / 'results.json').read_text(encoding='utf-8'))
+        source = upload(Upload(name='1JDH.pdb', pdb=(folder / '1JDH.pdb').read_text()))
+        record = prepare_analysis(Selection(structure_id=source['id'], **snapshot['input']), snapshot=snapshot)
+        return {'id': record['id']}
+
+
 @app.post('/api/analyses')
 def create_analysis(body: Selection):
     return prepare_analysis(body)
 
 
-def prepare_analysis(body, validation=False):
+def prepare_analysis(body, validation=False, snapshot=None):
     source = store.get('structure', body.structure_id)
     pdb = (store.DATA / 'structures' / body.structure_id / 'original.pdb').read_text()
     prepared = structure.prepare(pdb, body.model, body.group1, body.group2, body.scan_chains, body.cutoff, body.include_gly)
@@ -160,8 +174,11 @@ def prepare_analysis(body, validation=False):
     record = {'id': id_, 'name': source['name'], 'created': time.time(), 'input': body.model_dump(), 'source_sha256': source['sha256'], 'normalized_hash': engines.sha(folder / 'normalized.pdb'), 'thresholds': {}, **prepared}
     if validation:
         record['validation'] = True
-    (folder / 'manifest.json').write_text(json.dumps(record, indent=2, ensure_ascii=False))
-    store.save('analysis', id_, record)
+    if snapshot is not None:
+        demo.restore(record, snapshot, folder)
+    else:
+        (folder / 'manifest.json').write_text(json.dumps(record, indent=2, ensure_ascii=False))
+        store.save('analysis', id_, record)
     return record
 
 
@@ -365,7 +382,7 @@ def run(id_: str, body: Run):
 
 @app.get('/api/jobs')
 def job_list(analysis_id: Optional[str] = None):
-    return store.jobs(analysis_id)
+    return [j for j in store.jobs(analysis_id) if not j['payload'].get('archived')]
 
 
 @app.post('/api/jobs/{id_}/cancel')
@@ -459,7 +476,9 @@ def results(id_):
                 else v['value']
                 for v in values
             ]
-            score = {'value': statistics.mean(numbers) if numbers else None, 'sd': statistics.stdev(numbers) if len(numbers) > 1 else None, 'unit': unit, 'completed': len(numbers), 'planned': latest['planned_repeats'], 'statuses': statuses, 'details': values, 'jobs': [j['id'] for j in reps.values()], 'fingerprint': latest['fingerprint'], 'support': None}
+            score = {'value': statistics.mean(numbers) if numbers else None, 'sd': statistics.stdev(numbers) if len(numbers) > 1 else None, 'unit': unit, 'completed': len(numbers), 'planned': latest['planned_repeats'], 'statuses': statuses, 'details': values, 'jobs': [j['id'] for j in reps.values() if not j['payload'].get('archived')], 'fingerprint': latest['fingerprint'], 'support': None}
+            if latest.get('archived'):
+                score['source'] = '1JDH demo'
             threshold = a['thresholds'].get(engine)
             complete = len(numbers) == latest['planned_repeats'] and all(s == 'succeeded' for s in statuses)
             if complete and threshold and threshold['value'] is not None and threshold['unit'] == unit and threshold.get('fingerprint') == latest['fingerprint']:
@@ -512,7 +531,7 @@ def csv_data(id_):
             external = imported.get((r['key'], e), [])
             if s or not external:
                 writer.writerow({**identity, **{k: s.get(k) for k in ('value', 'unit', 'sd', 'completed', 'planned', 'support')},
-                                 'source': 'local' if e in registry.IDS else '',
+                                 'source': s.get('source', 'local' if e in registry.IDS else ''),
                                  'status': '/'.join(s.get('statuses', ['not_selected']))})
             for values in external:
                 writer.writerow({**identity, **values})

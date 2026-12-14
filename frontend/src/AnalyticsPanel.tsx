@@ -403,6 +403,9 @@ export default function AnalyticsPanel({
               />
               {NAMES[engine]}{" "}
               <small>
+                {analysis.demo && report?.available.find((item) => item.id === engine)?.unit === "mixed-score demo"
+                  ? t("예시 평균값") + " · "
+                  : ""}
                 {report?.available.find((item) => item.id === engine)
                   ?.complete_count ?? 0}
                 {t("개 완료")}
@@ -411,7 +414,7 @@ export default function AnalyticsPanel({
           ))}
         </fieldset>
         {report?.available
-          .filter((item) => item.sources?.some((source) => source.name))
+          .filter((item) => item.imported || item.sources?.length > 1)
           .map((item) => (
             <label key={item.id}>
               {item.name} · {t("분석에 사용할 결과")}

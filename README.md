@@ -18,6 +18,8 @@ python3 scripts/launch.py
 
 The launcher installs Python dependencies in the project's `.venv/` and builds the web interface on first use. Open the [local app](http://127.0.0.1:8765/) in your browser. Press Ctrl+C in the launch terminal to stop it.
 
+**To view saved results**, select **1JDH 결과 열기** (Open 1JDH results) on the home screen. The [bundled demo](examples/1JDH/) includes the structure and 159 precomputed FoldX, EvoEF and SAAMBE-3D scores across 53 residues. No calculation engines are needed. The Flex ddG sample contains illustrative averages and is excluded from comparisons by default. The initial consensus thresholds are for demonstration only.
+
 | Platform | Launch method |
 | --- | --- |
 | macOS | Run the command above or double-click [HotspotFinder.command](HotspotFinder.command). |
@@ -46,7 +48,7 @@ For FoldX and Rosetta, obtain an archive from the provider under the applicable 
 
 ## Analyze a complex
 
-1. Load a PDB file or choose **예제 불러오기** to open the bundled [1JTG example](examples/1JTG_AB.pdb).
+1. Load a PDB file or choose **Load 1JTG example** to open the bundled [1JTG example](examples/1JTG_AB.pdb).
 2. Choose a model, the two binding partners, the chains to scan and an interface distance cutoff.
 3. Review the interface residues, select the residues and engines, and start the calculation.
 4. Select a residue in the default heatmap to inspect it in the sequence and 3D viewer. Switch to the table for a numerical view.

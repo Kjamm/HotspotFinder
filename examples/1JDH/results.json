@@ -1,0 +1,2214 @@
+{
+  "source_sha256": "e3aa851e990250903b0534c5797ce5c63d1940bf03b4f60ac296cb443f2c6421",
+  "normalized_hash": "68f5c7a66b9ff145cebfabd1b494735b8c4073266abe03ea1f000a50e0629158",
+  "input": {
+    "model": 0,
+    "group1": [
+      "A"
+    ],
+    "group2": [
+      "B"
+    ],
+    "scan_chains": [
+      "A"
+    ],
+    "cutoff": 5.0,
+    "include_gly": false
+  },
+  "thresholds": {
+    "foldx": 1.0,
+    "evoef": 1.0
+  },
+  "jobs": [
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|219|",
+          "value": 0.28000000000000114,
+          "unit": "EvoEF score",
+          "raw_value": 0.28000000000000114,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.6,
+          "mutant_binding": -45.32,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|253|",
+          "value": 1.6400000000000006,
+          "unit": "EvoEF score",
+          "raw_value": 1.6400000000000006,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.29,
+          "mutant_binding": -43.65,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|254|",
+          "value": 0.6099999999999994,
+          "unit": "EvoEF score",
+          "raw_value": 0.6099999999999994,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.32,
+          "mutant_binding": -44.71,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|256|",
+          "value": 0.37000000000000455,
+          "unit": "EvoEF score",
+          "raw_value": 0.37000000000000455,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -44.91,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|257|",
+          "value": 0.5600000000000023,
+          "unit": "EvoEF score",
+          "raw_value": 0.5600000000000023,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -44.72,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|260|",
+          "value": 0.3200000000000003,
+          "unit": "EvoEF score",
+          "raw_value": 0.3200000000000003,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.57,
+          "mutant_binding": -45.25,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|261|",
+          "value": 1.0499999999999972,
+          "unit": "EvoEF score",
+          "raw_value": 1.0499999999999972,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.05,
+          "mutant_binding": -44.0,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|264|",
+          "value": 0.22999999999999687,
+          "unit": "EvoEF score",
+          "raw_value": 0.22999999999999687,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.05,
+          "mutant_binding": -44.82,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|265|",
+          "value": -0.020000000000003126,
+          "unit": "EvoEF score",
+          "raw_value": -0.020000000000003126,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.25,
+          "mutant_binding": -45.27,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|290|",
+          "value": -0.10999999999999943,
+          "unit": "EvoEF score",
+          "raw_value": -0.10999999999999943,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.26,
+          "mutant_binding": -45.37,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|292|",
+          "value": 1.3699999999999974,
+          "unit": "EvoEF score",
+          "raw_value": 1.3699999999999974,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.58,
+          "mutant_binding": -44.21,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|293|",
+          "value": 0.240000000000002,
+          "unit": "EvoEF score",
+          "raw_value": 0.240000000000002,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.43,
+          "mutant_binding": -45.19,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|296|",
+          "value": 2.010000000000005,
+          "unit": "EvoEF score",
+          "raw_value": 2.010000000000005,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.06,
+          "mutant_binding": -43.05,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|299|",
+          "value": -0.269999999999996,
+          "unit": "EvoEF score",
+          "raw_value": -0.269999999999996,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.38,
+          "mutant_binding": -45.65,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|302|",
+          "value": 0.0799999999999983,
+          "unit": "EvoEF score",
+          "raw_value": 0.0799999999999983,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -43.57,
+          "mutant_binding": -43.49,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|303|",
+          "value": -0.15000000000000568,
+          "unit": "EvoEF score",
+          "raw_value": -0.15000000000000568,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.05,
+          "mutant_binding": -45.2,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|306|",
+          "value": 3.8300000000000054,
+          "unit": "EvoEF score",
+          "raw_value": 3.8300000000000054,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.27,
+          "mutant_binding": -41.44,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|308|",
+          "value": 0.0,
+          "unit": "EvoEF score",
+          "raw_value": 0.0,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -45.28,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|312|",
+          "value": 0.7899999999999991,
+          "unit": "EvoEF score",
+          "raw_value": 0.7899999999999991,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -44.49,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|333|",
+          "value": 0.04999999999999716,
+          "unit": "EvoEF score",
+          "raw_value": 0.04999999999999716,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.3,
+          "mutant_binding": -45.25,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|335|",
+          "value": 2.009999999999998,
+          "unit": "EvoEF score",
+          "raw_value": 2.009999999999998,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -43.27,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|338|",
+          "value": -0.11999999999999744,
+          "unit": "EvoEF score",
+          "raw_value": -0.11999999999999744,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -44.64,
+          "mutant_binding": -44.76,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|339|",
+          "value": 0.1600000000000037,
+          "unit": "EvoEF score",
+          "raw_value": 0.1600000000000037,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.27,
+          "mutant_binding": -45.11,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|342|",
+          "value": 1.509999999999998,
+          "unit": "EvoEF score",
+          "raw_value": 1.509999999999998,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.26,
+          "mutant_binding": -43.75,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|345|",
+          "value": 0.2700000000000031,
+          "unit": "EvoEF score",
+          "raw_value": 0.2700000000000031,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -45.01,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|346|",
+          "value": -0.1599999999999966,
+          "unit": "EvoEF score",
+          "raw_value": -0.1599999999999966,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.27,
+          "mutant_binding": -45.43,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|349|",
+          "value": 0.5500000000000043,
+          "unit": "EvoEF score",
+          "raw_value": 0.5500000000000043,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -44.73,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|376|",
+          "value": 1.8900000000000006,
+          "unit": "EvoEF score",
+          "raw_value": 1.8900000000000006,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.49,
+          "mutant_binding": -43.6,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|386|",
+          "value": 2.3999999999999986,
+          "unit": "EvoEF score",
+          "raw_value": 2.3999999999999986,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.3,
+          "mutant_binding": -42.9,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|387|",
+          "value": -0.19999999999999574,
+          "unit": "EvoEF score",
+          "raw_value": -0.19999999999999574,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -45.48,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|389|",
+          "value": -0.010000000000005116,
+          "unit": "EvoEF score",
+          "raw_value": -0.010000000000005116,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.3,
+          "mutant_binding": -45.31,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|390|",
+          "value": -0.35999999999999943,
+          "unit": "EvoEF score",
+          "raw_value": -0.35999999999999943,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -45.64,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|425|",
+          "value": -0.21000000000000085,
+          "unit": "EvoEF score",
+          "raw_value": -0.21000000000000085,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.25,
+          "mutant_binding": -45.46,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|426|",
+          "value": 1.3299999999999983,
+          "unit": "EvoEF score",
+          "raw_value": 1.3299999999999983,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.42,
+          "mutant_binding": -44.09,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|428|",
+          "value": 0.0,
+          "unit": "EvoEF score",
+          "raw_value": 0.0,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.27,
+          "mutant_binding": -45.27,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|429|",
+          "value": 0.4899999999999949,
+          "unit": "EvoEF score",
+          "raw_value": 0.4899999999999949,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.26,
+          "mutant_binding": -44.77,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|430|",
+          "value": 0.010000000000005116,
+          "unit": "EvoEF score",
+          "raw_value": 0.010000000000005116,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.27,
+          "mutant_binding": -45.26,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|431|",
+          "value": 0.0,
+          "unit": "EvoEF score",
+          "raw_value": 0.0,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.27,
+          "mutant_binding": -45.27,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|435|",
+          "value": -0.5400000000000063,
+          "unit": "EvoEF score",
+          "raw_value": -0.5400000000000063,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.23,
+          "mutant_binding": -45.77,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|462|",
+          "value": 0.10000000000000142,
+          "unit": "EvoEF score",
+          "raw_value": 0.10000000000000142,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -45.18,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|463|",
+          "value": 0.3400000000000034,
+          "unit": "EvoEF score",
+          "raw_value": 0.3400000000000034,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -44.94,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|466|",
+          "value": 0.10999999999999943,
+          "unit": "EvoEF score",
+          "raw_value": 0.10999999999999943,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.29,
+          "mutant_binding": -45.18,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|469|",
+          "value": 1.2100000000000009,
+          "unit": "EvoEF score",
+          "raw_value": 1.2100000000000009,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -44.07,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|470|",
+          "value": 1.6300000000000026,
+          "unit": "EvoEF score",
+          "raw_value": 1.6300000000000026,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -46.02,
+          "mutant_binding": -44.39,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|473|",
+          "value": -0.18999999999999773,
+          "unit": "EvoEF score",
+          "raw_value": -0.18999999999999773,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.49,
+          "mutant_binding": -45.68,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|474|",
+          "value": 0.6699999999999946,
+          "unit": "EvoEF score",
+          "raw_value": 0.6699999999999946,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.01,
+          "mutant_binding": -44.34,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|508|",
+          "value": -0.25,
+          "unit": "EvoEF score",
+          "raw_value": -0.25,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -45.53,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|513|",
+          "value": 0.0,
+          "unit": "EvoEF score",
+          "raw_value": 0.0,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -45.28,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|515|",
+          "value": 0.8900000000000006,
+          "unit": "EvoEF score",
+          "raw_value": 0.8900000000000006,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.49,
+          "mutant_binding": -44.6,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|516|",
+          "value": -0.12000000000000455,
+          "unit": "EvoEF score",
+          "raw_value": -0.12000000000000455,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.55,
+          "mutant_binding": -45.67,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|519|",
+          "value": 1.1200000000000045,
+          "unit": "EvoEF score",
+          "raw_value": 1.1200000000000045,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.49,
+          "mutant_binding": -44.37,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|568|",
+          "value": -0.28999999999999915,
+          "unit": "EvoEF score",
+          "raw_value": -0.28999999999999915,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -45.57,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "evoef",
+      "result": [
+        {
+          "key": "0|A|571|",
+          "value": -0.12999999999999545,
+          "unit": "EvoEF score",
+          "raw_value": -0.12999999999999545,
+          "raw_unit": "EvoEF score",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -45.28,
+          "mutant_binding": -45.41,
+          "unit_note": "공식 구현 원시 점수; kcal/mol로 보정하지 않음"
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|219|",
+          "value": 0.468599999999995,
+          "unit": "kcal/mol",
+          "raw_value": 0.468599999999995,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -38.3135,
+          "mutant_binding": -37.8449
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|253|",
+          "value": 1.0760000000000005,
+          "unit": "kcal/mol",
+          "raw_value": 1.0760000000000005,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.3384,
+          "mutant_binding": -38.2624
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|254|",
+          "value": 0.442300000000003,
+          "unit": "kcal/mol",
+          "raw_value": 0.442300000000003,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.1559,
+          "mutant_binding": -38.7136
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|256|",
+          "value": -0.4054000000000002,
+          "unit": "kcal/mol",
+          "raw_value": -0.4054000000000002,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.1409,
+          "mutant_binding": -39.5463
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|257|",
+          "value": 0.5882999999999967,
+          "unit": "kcal/mol",
+          "raw_value": 0.5882999999999967,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.227,
+          "mutant_binding": -38.6387
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|260|",
+          "value": 1.2648999999999972,
+          "unit": "kcal/mol",
+          "raw_value": 1.2648999999999972,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2998,
+          "mutant_binding": -38.0349
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|261|",
+          "value": 1.4219000000000008,
+          "unit": "kcal/mol",
+          "raw_value": 1.4219000000000008,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -40.3889,
+          "mutant_binding": -38.967
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|264|",
+          "value": 0.2272999999999996,
+          "unit": "kcal/mol",
+          "raw_value": 0.2272999999999996,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2479,
+          "mutant_binding": -39.0206
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|265|",
+          "value": 0.12020000000000408,
+          "unit": "kcal/mol",
+          "raw_value": 0.12020000000000408,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2755,
+          "mutant_binding": -39.1553
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|290|",
+          "value": 0.18419999999999703,
+          "unit": "kcal/mol",
+          "raw_value": 0.18419999999999703,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2707,
+          "mutant_binding": -39.0865
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|292|",
+          "value": 0.8792999999999935,
+          "unit": "kcal/mol",
+          "raw_value": 0.8792999999999935,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.038,
+          "mutant_binding": -38.1587
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|293|",
+          "value": -0.2248000000000019,
+          "unit": "kcal/mol",
+          "raw_value": -0.2248000000000019,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2363,
+          "mutant_binding": -39.4611
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|296|",
+          "value": 1.8398000000000039,
+          "unit": "kcal/mol",
+          "raw_value": 1.8398000000000039,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2417,
+          "mutant_binding": -37.4019
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|299|",
+          "value": 0.07970000000000255,
+          "unit": "kcal/mol",
+          "raw_value": 0.07970000000000255,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2408,
+          "mutant_binding": -39.1611
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|302|",
+          "value": 1.0891999999999982,
+          "unit": "kcal/mol",
+          "raw_value": 1.0891999999999982,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.3272,
+          "mutant_binding": -38.238
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|303|",
+          "value": 0.03059999999999974,
+          "unit": "kcal/mol",
+          "raw_value": 0.03059999999999974,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2144,
+          "mutant_binding": -39.1838
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|306|",
+          "value": 3.625400000000006,
+          "unit": "kcal/mol",
+          "raw_value": 3.625400000000006,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.7717,
+          "mutant_binding": -36.1463
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|308|",
+          "value": 0.013400000000004297,
+          "unit": "kcal/mol",
+          "raw_value": 0.013400000000004297,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2404,
+          "mutant_binding": -39.227
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|312|",
+          "value": 2.447800000000001,
+          "unit": "kcal/mol",
+          "raw_value": 2.447800000000001,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.8296,
+          "mutant_binding": -37.3818
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|333|",
+          "value": 0.4174999999999969,
+          "unit": "kcal/mol",
+          "raw_value": 0.4174999999999969,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -40.2861,
+          "mutant_binding": -39.8686
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|335|",
+          "value": 1.4688000000000017,
+          "unit": "kcal/mol",
+          "raw_value": 1.4688000000000017,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -40.2879,
+          "mutant_binding": -38.8191
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|338|",
+          "value": 2.240700000000004,
+          "unit": "kcal/mol",
+          "raw_value": 2.240700000000004,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -40.3498,
+          "mutant_binding": -38.1091
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|339|",
+          "value": 0.33629999999999427,
+          "unit": "kcal/mol",
+          "raw_value": 0.33629999999999427,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2403,
+          "mutant_binding": -38.904
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|342|",
+          "value": 1.1768,
+          "unit": "kcal/mol",
+          "raw_value": 1.1768,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.5365,
+          "mutant_binding": -38.3597
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|345|",
+          "value": -0.8374999999999986,
+          "unit": "kcal/mol",
+          "raw_value": -0.8374999999999986,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2552,
+          "mutant_binding": -40.0927
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|346|",
+          "value": 0.5073000000000008,
+          "unit": "kcal/mol",
+          "raw_value": 0.5073000000000008,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.3404,
+          "mutant_binding": -38.8331
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|349|",
+          "value": 0.8352000000000004,
+          "unit": "kcal/mol",
+          "raw_value": 0.8352000000000004,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.8947,
+          "mutant_binding": -39.0595
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|376|",
+          "value": 2.0050999999999988,
+          "unit": "kcal/mol",
+          "raw_value": 2.0050999999999988,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.5677,
+          "mutant_binding": -37.5626
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|386|",
+          "value": 2.0889000000000024,
+          "unit": "kcal/mol",
+          "raw_value": 2.0889000000000024,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.5582,
+          "mutant_binding": -37.4693
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|387|",
+          "value": 1.1743999999999986,
+          "unit": "kcal/mol",
+          "raw_value": 1.1743999999999986,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2709,
+          "mutant_binding": -38.0965
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|389|",
+          "value": 0.31459999999999866,
+          "unit": "kcal/mol",
+          "raw_value": 0.31459999999999866,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2671,
+          "mutant_binding": -38.9525
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|390|",
+          "value": -0.6792000000000016,
+          "unit": "kcal/mol",
+          "raw_value": -0.6792000000000016,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2408,
+          "mutant_binding": -39.92
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|425|",
+          "value": -0.04560000000000031,
+          "unit": "kcal/mol",
+          "raw_value": -0.04560000000000031,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2408,
+          "mutant_binding": -39.2864
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|426|",
+          "value": 2.6869999999999976,
+          "unit": "kcal/mol",
+          "raw_value": 2.6869999999999976,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.6243,
+          "mutant_binding": -36.9373
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|428|",
+          "value": -0.13540000000000418,
+          "unit": "kcal/mol",
+          "raw_value": -0.13540000000000418,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2645,
+          "mutant_binding": -39.3999
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|429|",
+          "value": 0.036499999999996646,
+          "unit": "kcal/mol",
+          "raw_value": 0.036499999999996646,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2408,
+          "mutant_binding": -39.2043
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|430|",
+          "value": 0.3470999999999975,
+          "unit": "kcal/mol",
+          "raw_value": 0.3470999999999975,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2637,
+          "mutant_binding": -38.9166
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|431|",
+          "value": 0.024200000000000443,
+          "unit": "kcal/mol",
+          "raw_value": 0.024200000000000443,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2405,
+          "mutant_binding": -39.2163
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|435|",
+          "value": 2.7306000000000026,
+          "unit": "kcal/mol",
+          "raw_value": 2.7306000000000026,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -40.5157,
+          "mutant_binding": -37.7851
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|462|",
+          "value": -0.25969999999999516,
+          "unit": "kcal/mol",
+          "raw_value": -0.25969999999999516,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.3935,
+          "mutant_binding": -39.6532
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|463|",
+          "value": 0.12709999999999866,
+          "unit": "kcal/mol",
+          "raw_value": 0.12709999999999866,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2243,
+          "mutant_binding": -39.0972
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|466|",
+          "value": 0.16900000000000404,
+          "unit": "kcal/mol",
+          "raw_value": 0.16900000000000404,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.24,
+          "mutant_binding": -39.071
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|469|",
+          "value": 0.8757000000000019,
+          "unit": "kcal/mol",
+          "raw_value": 0.8757000000000019,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2408,
+          "mutant_binding": -38.3651
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|470|",
+          "value": 1.0131999999999977,
+          "unit": "kcal/mol",
+          "raw_value": 1.0131999999999977,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2645,
+          "mutant_binding": -38.2513
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|473|",
+          "value": -0.12429999999999808,
+          "unit": "kcal/mol",
+          "raw_value": -0.12429999999999808,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -38.8101,
+          "mutant_binding": -38.9344
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|474|",
+          "value": 0.365000000000002,
+          "unit": "kcal/mol",
+          "raw_value": 0.365000000000002,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.3429,
+          "mutant_binding": -38.9779
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|508|",
+          "value": -0.16499999999999915,
+          "unit": "kcal/mol",
+          "raw_value": -0.16499999999999915,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.4089,
+          "mutant_binding": -39.5739
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|513|",
+          "value": 0.010199999999997544,
+          "unit": "kcal/mol",
+          "raw_value": 0.010199999999997544,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2382,
+          "mutant_binding": -39.228
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|515|",
+          "value": 0.36069999999999425,
+          "unit": "kcal/mol",
+          "raw_value": 0.36069999999999425,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.288,
+          "mutant_binding": -38.9273
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|516|",
+          "value": 1.159400000000005,
+          "unit": "kcal/mol",
+          "raw_value": 1.159400000000005,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.5979,
+          "mutant_binding": -38.4385
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|519|",
+          "value": 1.5096999999999952,
+          "unit": "kcal/mol",
+          "raw_value": 1.5096999999999952,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.9717,
+          "mutant_binding": -38.462
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|568|",
+          "value": -0.6181999999999945,
+          "unit": "kcal/mol",
+          "raw_value": -0.6181999999999945,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.4436,
+          "mutant_binding": -40.0618
+        }
+      ]
+    },
+    {
+      "engine": "foldx",
+      "result": [
+        {
+          "key": "0|A|571|",
+          "value": 0.43080000000000496,
+          "unit": "kcal/mol",
+          "raw_value": 0.43080000000000496,
+          "raw_unit": "kcal/mol",
+          "conversion": "mutant_minus_wt",
+          "wt_binding": -39.2629,
+          "mutant_binding": -38.8321
+        }
+      ]
+    },
+    {
+      "engine": "saambe3d",
+      "result": [
+        {
+          "key": "0|A|219|",
+          "value": 1.05,
+          "raw_value": 1.05,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|253|",
+          "value": 1.27,
+          "raw_value": 1.27,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|254|",
+          "value": 1.93,
+          "raw_value": 1.93,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|256|",
+          "value": 0.68,
+          "raw_value": 0.68,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|257|",
+          "value": 1.47,
+          "raw_value": 1.47,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|260|",
+          "value": 1.17,
+          "raw_value": 1.17,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|261|",
+          "value": 0.7,
+          "raw_value": 0.7,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|264|",
+          "value": 0.88,
+          "raw_value": 0.88,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|265|",
+          "value": 0.66,
+          "raw_value": 0.66,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|290|",
+          "value": 0.4,
+          "raw_value": 0.4,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|292|",
+          "value": 0.91,
+          "raw_value": 0.91,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|293|",
+          "value": 1.75,
+          "raw_value": 1.75,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|296|",
+          "value": 1.19,
+          "raw_value": 1.19,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|299|",
+          "value": 1.07,
+          "raw_value": 1.07,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|302|",
+          "value": 0.79,
+          "raw_value": 0.79,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|303|",
+          "value": 1.24,
+          "raw_value": 1.24,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|306|",
+          "value": 2.29,
+          "raw_value": 2.29,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|308|",
+          "value": 0.32,
+          "raw_value": 0.32,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|312|",
+          "value": 0.9,
+          "raw_value": 0.9,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|333|",
+          "value": 1.1,
+          "raw_value": 1.1,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|335|",
+          "value": 1.37,
+          "raw_value": 1.37,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|338|",
+          "value": 1.33,
+          "raw_value": 1.33,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|339|",
+          "value": 0.5,
+          "raw_value": 0.5,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|342|",
+          "value": 0.92,
+          "raw_value": 0.92,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|345|",
+          "value": 0.98,
+          "raw_value": 0.98,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|346|",
+          "value": 1.1,
+          "raw_value": 1.1,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|349|",
+          "value": 0.67,
+          "raw_value": 0.67,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|376|",
+          "value": 0.89,
+          "raw_value": 0.89,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|386|",
+          "value": 1.5,
+          "raw_value": 1.5,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|387|",
+          "value": 0.63,
+          "raw_value": 0.63,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|389|",
+          "value": 0.41,
+          "raw_value": 0.41,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|390|",
+          "value": 0.97,
+          "raw_value": 0.97,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|425|",
+          "value": 0.42,
+          "raw_value": 0.42,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|426|",
+          "value": 0.56,
+          "raw_value": 0.56,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|428|",
+          "value": 0.54,
+          "raw_value": 0.54,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|429|",
+          "value": 0.48,
+          "raw_value": 0.48,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|430|",
+          "value": 1.22,
+          "raw_value": 1.22,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|431|",
+          "value": 0.42,
+          "raw_value": 0.42,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|435|",
+          "value": 1.19,
+          "raw_value": 1.19,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|462|",
+          "value": 0.93,
+          "raw_value": 0.93,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|463|",
+          "value": 0.85,
+          "raw_value": 0.85,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|466|",
+          "value": 0.92,
+          "raw_value": 0.92,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|469|",
+          "value": 1.95,
+          "raw_value": 1.95,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|470|",
+          "value": 1.1,
+          "raw_value": 1.1,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|473|",
+          "value": 0.45,
+          "raw_value": 0.45,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|474|",
+          "value": 0.92,
+          "raw_value": 0.92,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|508|",
+          "value": 0.99,
+          "raw_value": 0.99,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|513|",
+          "value": 0.82,
+          "raw_value": 0.82,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|515|",
+          "value": 1.34,
+          "raw_value": 1.34,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|516|",
+          "value": 0.6,
+          "raw_value": 0.6,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|519|",
+          "value": 1.24,
+          "raw_value": 1.24,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|568|",
+          "value": 0.4,
+          "raw_value": 0.4,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        },
+        {
+          "key": "0|A|571|",
+          "value": 0.61,
+          "raw_value": 0.61,
+          "unit": "kcal/mol",
+          "raw_unit": "kcal/mol",
+          "direction": "Destabilizing",
+          "conversion": "reported ddG; positive = destabilizing"
+        }
+      ]
+    }
+  ],
+  "illustration": {
+    "name": "1JDH_flexddg_example_mean.csv",
+    "sha256": "92b174755bbaa228a2045c940211ecca0cf4bca23cb21751a9bfea838c1525cd",
+    "series": [
+      {
+        "engine": "flex_ddg",
+        "unit": "mixed-score demo",
+        "values": {
+          "0|A|219|": 0.5995333333333334,
+          "0|A|253|": 1.3286666666666667,
+          "0|A|254|": 0.9941,
+          "0|A|256|": 0.21486666666666668,
+          "0|A|257|": 0.8727666666666667,
+          "0|A|260|": 0.9183,
+          "0|A|261|": 1.0573,
+          "0|A|264|": 0.44576666666666664,
+          "0|A|265|": 0.2534,
+          "0|A|290|": 0.15806666666666666,
+          "0|A|292|": 1.0531,
+          "0|A|293|": 0.5884,
+          "0|A|296|": 1.6799333333333333,
+          "0|A|299|": 0.29323333333333335,
+          "0|A|302|": 0.6530666666666667,
+          "0|A|303|": 0.37353333333333333,
+          "0|A|306|": 3.248466666666667,
+          "0|A|308|": 0.11113333333333335,
+          "0|A|312|": 1.3792666666666669,
+          "0|A|333|": 0.5225000000000001,
+          "0|A|335|": 1.6162666666666665,
+          "0|A|338|": 1.1502333333333332,
+          "0|A|339|": 0.3321,
+          "0|A|342|": 1.2022666666666666,
+          "0|A|345|": 0.13749999999999998,
+          "0|A|346|": 0.4824333333333333,
+          "0|A|349|": 0.6850666666666667,
+          "0|A|376|": 1.5950333333333333,
+          "0|A|386|": 1.9963,
+          "0|A|387|": 0.5348,
+          "0|A|389|": 0.23819999999999997,
+          "0|A|390|": -0.023066666666666718,
+          "0|A|425|": 0.054799999999999995,
+          "0|A|426|": 1.5256666666666667,
+          "0|A|428|": 0.1348666666666667,
+          "0|A|429|": 0.33549999999999996,
+          "0|A|430|": 0.5257,
+          "0|A|431|": 0.14806666666666665,
+          "0|A|435|": 1.1268666666666667,
+          "0|A|462|": 0.2567666666666667,
+          "0|A|463|": 0.43903333333333333,
+          "0|A|466|": 0.39966666666666667,
+          "0|A|469|": 1.3452333333333335,
+          "0|A|470|": 1.2477333333333334,
+          "0|A|473|": 0.04523333333333333,
+          "0|A|474|": 0.6516666666666667,
+          "0|A|508|": 0.19166666666666665,
+          "0|A|513|": 0.27673333333333333,
+          "0|A|515|": 0.8635666666666667,
+          "0|A|516|": 0.5464666666666668,
+          "0|A|519|": 1.2899,
+          "0|A|568|": -0.16939999999999997,
+          "0|A|571|": 0.30360000000000004
+        }
+      }
+    ]
+  }
+}

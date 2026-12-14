@@ -224,6 +224,10 @@ function App() {
       api<{ rows: ResultRow[]; jobs: Job[] }>(`/analyses/${id}/results`),
     ]);
     setAnalysis(a);
+    setThresholdEngine("foldx");
+    setThreshold(a.thresholds.foldx?.value?.toString() ?? "");
+    setEvidence(a.thresholds.foldx?.evidence ?? "");
+    setNotice("");
     setEngineSelection(
       engines
         .filter(
@@ -756,13 +760,23 @@ function App() {
                     </span>
                   </div>
                   <div className="example-card">
-                    <h2>{t("예제 구조로 둘러보기")}</h2>
+                    <h2>{t("1JDH · 계산 결과 시연")}</h2>
                     <p>
-                      {t("1JTG · A–B 복합체")}
-                      <br />
-                      {t("Flex ddG 공식 튜토리얼의 구조입니다.")} <br />
-                      {t("예측 점수는 실제 엔진 실행 후 표시됩니다.")}
+                      {t("엔진 설치 없이 53개 잔기의 FoldX, EvoEF, SAAMBE-3D 결과를 비교하세요.")}
                     </p>
+                    <button
+                      className="button primary"
+                      disabled={busy}
+                      onClick={() =>
+                        act(async () => {
+                          const demo = await api<{ id: string }>("/demo", "POST");
+                          await openAnalysis(demo.id);
+                          await refresh();
+                        })
+                      }
+                    >
+                      {t("1JDH 결과 열기")} <ArrowRight size={16} />
+                    </button>
                     <button
                       className="text-button"
                       disabled={busy}
@@ -774,7 +788,7 @@ function App() {
                         )
                       }
                     >
-                      {t("예제 불러오기")} <ArrowRight size={16} />
+                      {t("1JTG 예제 불러오기")} <ArrowRight size={16} />
                     </button>
                   </div>
                 </section>
@@ -808,6 +822,15 @@ function App() {
             )}
             {analysis && (
               <>
+                {analysis.demo && (
+                  <div className="demo-note">
+                    <strong>{t("저장된 시연 결과")}</strong>{" "}
+                    {t("초기 합의 기준은 시연용입니다.")}
+                    {analysis.imports?.some((item) => item.illustrative) && (
+                      <> {t("Flex ddG 예시 파일은 세 도구의 평균값으로 만들었으며 기본 비교에서 제외됩니다.")}</>
+                    )}
+                  </div>
+                )}
                 <div className="metrics">
                   <Metric
                     label={t("계면 잔기")}
@@ -825,7 +848,7 @@ function App() {
                     caption={t("시험 계산을 통과한 엔진")}
                   />
                   <Metric
-                    label={t("완료된 작업")}
+                    label={analysis.demo ? t("완료된 작업 · 시연 포함") : t("완료된 작업")}
                     value={`${jobs.filter((j) => j.status === "succeeded").length} / ${jobs.length}`}
                     caption={t("부분 결과도 즉시 확인")}
                   />
@@ -1147,7 +1170,9 @@ function App() {
                             <th key={col.label}>
                               <span title={col.label}>{col.label}</span>
                               <small title={col.unit ?? t("값마다 단위 표시")}>
-                                {col.unit ?? t("값마다 단위 표시")}
+                                {analysis.demo && col.unit === "mixed-score demo"
+                                  ? t("예시 평균값")
+                                  : col.unit ?? t("값마다 단위 표시")}
                               </small>
                             </th>
                           ))}
@@ -1225,7 +1250,7 @@ function App() {
                                 >
                                   {(local || !sources.length) && (
                                     <div
-                                      title={local ? t("로컬 계산") : undefined}
+                                      title={local ? local.source ?? t("로컬 계산") : undefined}
                                       style={
                                         sources.length ? localStyle : undefined
                                       }

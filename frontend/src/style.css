@@ -502,6 +502,22 @@ main {
 }
 .example-card .text-button {
   margin-top: auto;
+  padding-top: 16px;
+}
+.example-card .button {
+  align-self: flex-start;
+}
+.demo-note {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: #eff6fc;
+  border-left: 3px solid var(--accent);
+  color: #34536c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.demo-note strong {
+  margin-right: 8px;
 }
 .section-heading {
   display: flex;

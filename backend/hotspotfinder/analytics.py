@@ -36,6 +36,7 @@ def csv_sources(datasets):
                 digest = hashlib.sha256(json.dumps(series, sort_keys=True).encode()).hexdigest()
                 grouped.setdefault(engine, []).append({
                     'id': token, 'name': data['name'], 'unit': series['unit'],
+                    'illustrative': data.get('illustrative', False),
                     'fingerprint': 'csv:' + digest, 'values': series['values'],
                 })
     return grouped
@@ -117,7 +118,7 @@ def summarize(analysis_id, result, selected=None, top_k=10, datasets=(), source_
     choices = set(source_choices)
     recognized = set()
     units = RESULT_UNITS.copy()
-    available, reasons, csv_engines = [], {}, set()
+    available, reasons, csv_engines, illustrative = [], {}, set(), set()
     for engine, name in RESULT_NAMES.items():
         unit = units[engine]
         engine_reasons = [exclusion_reason(row['scores'].get(engine), latest.get(engine), unit) for row in rows]
@@ -125,17 +126,21 @@ def summarize(analysis_id, result, selected=None, top_k=10, datasets=(), source_
         sources = imported.get(engine, [])
         options = [{'id': src['id'], 'name': src['name'], 'unit': src['unit']} for src in sources]
         if engine in registry.IDS and any(row['scores'].get(engine) for row in rows):
-            options.insert(0, {'id': engine, 'name': None, 'unit': unit})
+            archived = (latest.get(engine) or '').startswith('demo:1JDH:')
+            options.insert(0, {'id': engine, 'name': '1JDH demo' if archived else None, 'unit': unit})
         explicit = choices.intersection(opt['id'] for opt in options)
         if len(explicit) > 1:
             raise ValueError('도구마다 비교할 결과를 하나만 선택하세요.')
         recognized.update(explicit)
         source_id = next(iter(explicit), None)
         if source_id is None:
-            source_id = engine if local_count or not sources else max(sources, key=lambda src: len(src['values']))['id']
+            source_id = engine if local_count or not sources else max(
+                sources, key=lambda src: (not src['illustrative'], len(src['values'])))['id']
         source = next((src for src in sources if src['id'] == source_id), None)
         if source:
             csv_engines.add(engine)
+            if source['illustrative']:
+                illustrative.add(engine)
             units[engine] = source['unit']
             latest[engine] = source['fingerprint']
             engine_reasons = []
@@ -156,7 +161,7 @@ def summarize(analysis_id, result, selected=None, top_k=10, datasets=(), source_
     if recognized != choices:
         raise ValueError('선택한 결과 파일을 다시 확인하세요.')
     if selected is None:
-        selected = [e['id'] for e in available if e['complete_count'] > 0]
+        selected = [e['id'] for e in available if e['complete_count'] > 0 and e['id'] not in illustrative]
     if len(selected) != len(set(selected)) or not set(selected) <= set(RESULT_NAMES):
         raise ValueError('서로 다른 지원 엔진을 선택하세요.')
     if top_k < 1:

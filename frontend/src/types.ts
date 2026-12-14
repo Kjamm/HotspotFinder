@@ -30,12 +30,14 @@ export type Residue = {
   selected: boolean;
 };
 export type ImportedDataset = {
+  illustrative?: boolean;
   name: string;
   sha256: string;
   skipped_count?: number;
   series: { engine: string; unit: string; values: Record<string, number> }[];
 };
 export type Analysis = {
+  demo?: string;
   imports?: ImportedDataset[];
   id: string;
   name: string;
@@ -58,6 +60,7 @@ export type Analysis = {
   >;
 };
 export type Score = {
+  source?: string;
   value: number | null;
   sd: number | null;
   unit: string | null;
