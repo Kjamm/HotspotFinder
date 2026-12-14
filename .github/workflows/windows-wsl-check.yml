@@ -8,6 +8,10 @@ permissions:
 
 jobs:
   launch:
+    strategy:
+      fail-fast: false
+      matrix:
+        location: [windows-desktop, ubuntu-home]
     runs-on: windows-2025
     timeout-minutes: 25
     steps:
@@ -29,9 +33,28 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or "$kernel" -notmatch 'WSL2') { throw "Expected WSL 2, got $kernel" }
           ./tests/windows_launcher.ps1 -WithWSL
 
+      - name: Stage identical clean project files on the Windows desktop or in Ubuntu
+        env:
+          LOCATION: ${{ matrix.location }}
+        run: |
+          git archive --format=tar --output=project.tar HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot archive the checkout' }
+          if ($env:LOCATION -eq 'windows-desktop') {
+            $project = Join-Path $env:USERPROFILE 'Desktop\HotspotFinder-main'
+            New-Item -ItemType Directory -Path $project | Out-Null
+            tar.exe -xf project.tar -C $project
+            if ($LASTEXITCODE -ne 0) { throw 'Cannot extract the desktop copy' }
+            Get-Volume -DriveLetter $project[0] | Select-Object DriveLetter,FileSystem
+            Write-Output "Project directory: $project"
+          } else {
+            wsl.exe --distribution Ubuntu-24.04 --exec bash -ec 'mkdir ~/HotspotFinder-main && tar xf project.tar -C ~/HotspotFinder-main && cd ~/HotspotFinder-main && pwd'
+            if ($LASTEXITCODE -ne 0) { throw 'Cannot extract the Ubuntu copy' }
+          }
+
       - name: Launch the app and open saved 1JDH results in Chrome
         timeout-minutes: 18
         env:
+          LOCATION: ${{ matrix.location }}
           HOTSPOT_AUTO_INSTALL: '0'
           DEBIAN_FRONTEND: noninteractive
         run: |
@@ -39,7 +62,18 @@ jobs:
           npm install --prefix tests --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
           if ($LASTEXITCODE -ne 0) { throw 'Cannot install browser test dependency' }
           Set-Content -NoNewline -Encoding ascii quit.txt 'Q'
-          $cmd = Start-Process cmd.exe -ArgumentList '/d /c HotspotFinder.cmd' -PassThru -RedirectStandardInput quit.txt -RedirectStandardOutput out.log -RedirectStandardError err.log
+          $options = @{
+            PassThru = $true
+            RedirectStandardInput = "$PWD\quit.txt"
+            RedirectStandardOutput = "$PWD\out.log"
+            RedirectStandardError = "$PWD\err.log"
+          }
+          if ($env:LOCATION -eq 'windows-desktop') {
+            $project = Join-Path $env:USERPROFILE 'Desktop\HotspotFinder-main'
+            $cmd = Start-Process cmd.exe -WorkingDirectory $project -ArgumentList '/d /c HotspotFinder.cmd' @options
+          } else {
+            $cmd = Start-Process wsl.exe -ArgumentList '--distribution Ubuntu-24.04 --cd ~ --exec bash HotspotFinder-main/scripts/start.sh' @options
+          }
           try {
             $deadline = (Get-Date).AddMinutes(15)
             while ($true) {
@@ -51,6 +85,7 @@ jobs:
               } catch { }
               Start-Sleep -Seconds 5
             }
+            Write-Output "Ready in $([math]::Round(((Get-Date) - $cmd.StartTime).TotalSeconds)) seconds"
             node tests/windows_browser.cjs
             if ($LASTEXITCODE -ne 0) { throw 'Browser verification failed' }
           } finally {
