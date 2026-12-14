@@ -7,6 +7,6 @@ if ! command -v python3 >/dev/null; then
     apt=(apt-get -o Acquire::Retries=0 -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10)
     if (( EUID != 0 )); then apt=(sudo "${apt[@]}"); fi
     "${apt[@]}" update
-    "${apt[@]}" install -y --no-remove python3 python3-venv python3-pip
+    "${apt[@]}" install -y --no-remove python3 python3-venv
 fi
 exec python3 scripts/launch.py "$@"

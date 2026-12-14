@@ -2,3 +2,4 @@
 examples/1JDH/1JDH.pdb -text whitespace=-blank-at-eol
 scripts/*.sh text eol=lf
 HotspotFinder.cmd text eol=crlf
+frontend/dist/** binary linguist-generated=true

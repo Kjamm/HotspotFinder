@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def launcher(monkeypatch):
+    monkeypatch.delenv('WSL_DISTRO_NAME', raising=False)
     monkeypatch.syspath_prepend(str(ROOT / 'scripts'))
     import launch
     monkeypatch.setattr(launch.os, 'chdir', Mock())

@@ -25,8 +25,6 @@ def install_missing_packages(build_ui, need_python):
     missing = []
     if need_python and not works([sys.executable, '-c', 'import venv, ensurepip']):
         missing.append('python3-venv')
-    if need_python and not works([sys.executable, '-m', 'pip', '--version']):
-        missing.append('python3-pip')
     if build_ui:
         if not shutil.which('node'):
             missing.append('nodejs')
@@ -78,7 +76,7 @@ def prepare():
         if not works([str(PYTHON), '-m', 'pip', '--version']):
             subprocess.run([sys.executable, '-m', 'venv', str(ROOT / '.venv')], check=True)
         subprocess.run([str(PYTHON), '-m', 'pip', 'install', '--retries', '1', '--timeout', '15',
-                        '-r', 'requirements.txt'], check=True)
+                        '-r', 'requirements-runtime.txt'], check=True)
     if build_ui:
         build_frontend()
 
@@ -96,6 +94,13 @@ def main():
     if '--demo' in sys.argv or sys.platform == 'win32':
         return offline_demo()
     try:
+        if ('--windows-launcher' in sys.argv and '--staged' not in sys.argv
+                and os.environ.get('WSL_DISTRO_NAME')):
+            from windows_runtime import stage
+            local = stage(ROOT, Path.home())
+            print('Ubuntu workspace:', local, flush=True)
+            os.execv(sys.executable, [sys.executable, str(local / 'scripts/launch.py'),
+                                      '--staged', *sys.argv[1:]])
         prepare()
     except (OSError, subprocess.CalledProcessError) as error:
         print('앱 준비 실패', error, flush=True)
