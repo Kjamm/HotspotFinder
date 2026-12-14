@@ -79,7 +79,8 @@ goto options
 :launch
 echo Starting HotspotFinder in %distro%...
 echo On first launch, create your Ubuntu username and password when prompted.
-"%WSL%" --distribution "%distro%" --cd "%~dp0." --exec bash scripts/start.sh --windows-launcher
+rem WSL can treat quotes as part of the distro name. Keep the strict allowlist in find_ubuntu.
+"%WSL%" --distribution %distro% --cd "%~dp0." --exec bash scripts/start.sh --windows-launcher
 set "code=%errorlevel%"
 if "%code%"=="0" goto stopped
 echo.

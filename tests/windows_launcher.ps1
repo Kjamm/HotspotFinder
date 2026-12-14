@@ -1,4 +1,7 @@
-# Run on Windows with PowerShell. All WSL, elevation and browser calls are stubs.
+# By default all WSL, elevation and browser calls are stubs.
+# Use -WithWSL on Windows with an initialized Ubuntu to also test real wsl.exe.
+param([switch]$WithWSL)
+
 $ErrorActionPreference = 'Stop'
 $source = Get-Content -Raw -LiteralPath "$PSScriptRoot\..\HotspotFinder.cmd"
 $dir = Join-Path $env:TEMP ("Hotspot launcher " + [guid]::NewGuid())
@@ -8,6 +11,19 @@ try {
     Set-Content scripts\start.sh 'unused'
     Set-Content HotspotFinder-Demo.html 'unused'
     $source = $source -replace "\r?\n", "`r`n"
+    if ($WithWSL) {
+        # Exercise the real CMD -> wsl.exe argument parser in a path with spaces.
+        # Q exits any setup/error menu. Only a tiny test script runs in Ubuntu.
+        $probe = '[ "$1" = "--windows-launcher" ] && echo WSL_START_OK'
+        [IO.File]::WriteAllText("$dir\scripts\start.sh", $probe, [Text.Encoding]::ASCII)
+        Set-Content -Encoding Ascii probe.cmd $source.Replace('pause', 'rem pause')
+        [IO.File]::WriteAllText("$dir\keys.txt", 'Q')
+        $result = cmd.exe /d /c 'probe.cmd < keys.txt' | Out-String
+        if ($LASTEXITCODE -ne 0 -or !$result.Contains('WSL_START_OK')) {
+            throw "Real WSL launch failed. Check that Ubuntu is initialized. $result"
+        }
+        Write-Output 'Passed: real WSL distribution lookup and project directory'
+    }
     $source = $source.Replace('set "WSL=%SystemRoot%\System32\wsl.exe"', 'set "WSL=%~dp0fake.cmd"')
     $source = $source.Replace('"%WSL%" --', 'call "%WSL%" --')
     $source = $source -replace '(?m)^"%PS%" .+Start-Process .+$', 'call "%WSL%" --component'
@@ -51,8 +67,9 @@ exit /b %install%
     }
     Test-Menu 'Q' '[I] Install Ubuntu' 'DEMO_OPEN|--install|--distribution'
     Test-Menu 'D' 'DEMO_OPEN' '--install|--distribution'
-    Test-Menu 'Q' '--distribution "Ubuntu-24.04"' '--install|Choose I' -existing Ubuntu-24.04
-    Test-Menu 'I' @('--install -d Ubuntu --no-launch','--distribution "Ubuntu"') '--component|DEMO_OPEN'
+    $appArgs = '--cd "' + $dir + '\." --exec bash scripts/start.sh --windows-launcher'
+    Test-Menu 'Q' "--distribution Ubuntu-24.04 $appArgs" '--install|Choose I' -existing Ubuntu-24.04
+    Test-Menu 'I' @('--install -d Ubuntu --no-launch',"--distribution Ubuntu $appArgs") '--component|DEMO_OPEN'
     Test-Menu 'IQ' 'Restart Windows' '--install|--distribution' -version 1 -component 3010
     Test-Menu 'IQ' 'cancelled' '--install|--distribution' -version 1 -component 1
     Test-Menu 'ID' @('Exit code -1','DEMO_OPEN') '--distribution' -install -1
