@@ -13,7 +13,7 @@ jobs:
       matrix:
         location: [clone, zip]
     runs-on: windows-2025
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
@@ -47,13 +47,12 @@ jobs:
           if (!(Test-Path "$project\frontend\dist\index.html")) { throw 'Missing prebuilt UI' }
           "PROJECT=$project" >> $env:GITHUB_ENV
 
-      - name: Launch the app and open saved 1JDH results in Chrome
-        timeout-minutes: 18
+      - name: Verify automatic installation, saved 1JDH results and restart
+        timeout-minutes: 38
         env:
-          HOTSPOT_AUTO_INSTALL: '0'
           DEBIAN_FRONTEND: noninteractive
         run: |
-          $env:WSLENV = "HOTSPOT_AUTO_INSTALL:DEBIAN_FRONTEND:" + $env:WSLENV
+          $env:WSLENV = "DEBIAN_FRONTEND:" + $env:WSLENV
           npm install --prefix tests --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
           if ($LASTEXITCODE -ne 0) { throw 'Cannot install browser test dependency' }
           Set-Content -NoNewline -Encoding ascii quit.txt 'Q'
@@ -89,6 +88,9 @@ jobs:
               }
               node tests/windows_browser.cjs
               if ($LASTEXITCODE -ne 0) { throw 'Browser verification failed' }
+              node tests/windows_engines.cjs $attempt
+              if ($LASTEXITCODE -ne 0) { throw 'Automatic engine verification failed' }
+              Write-Output "Engines ready on $attempt in $([math]::Round(((Get-Date) - $cmd.StartTime).TotalSeconds)) seconds"
             } finally {
               Get-Content out.log,err.log -Tail 30
               # This job owns the disposable distro. Restart it to exclude a leftover server.
