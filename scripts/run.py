@@ -5,7 +5,7 @@ import sys
 import threading
 import time
 import urllib.request
-import webbrowser
+from browser_open import open_local
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
@@ -21,7 +21,7 @@ def open_when_ready():
         try:
             with urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=1) as response:
                 if response.status == 200:
-                    webbrowser.open('http://127.0.0.1:8765')
+                    open_local('http://127.0.0.1:8765')
                     return
         except OSError:
             time.sleep(.2)

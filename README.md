@@ -10,23 +10,27 @@ HotspotFinder identifies protein–protein interfaces in a PDB complex and compa
 
 ## Quick start
 
-Download the repository and run the following command from its root directory. A fresh checkout needs Python 3 with `venv` and `pip`, Node.js with npm, and an internet connection to download dependencies.
+**Offline demo** — Extract the GitHub ZIP and double-click [HotspotFinder-Demo.html](HotspotFinder-Demo.html). This single file works without internet, Python or WSL. Explore the saved 1JDH heatmap, rankings, residue details and simplified 3D trace, or download the displayed rows as CSV. New calculations and imports require the full app.
+
+**Full app on Windows** — Set up WSL2 with Ubuntu as the default distribution and complete its initial user setup. Double-click [HotspotFinder.cmd](HotspotFinder.cmd) in the extracted folder. Alternatively, run `bash scripts/start.sh` in the project directory in Ubuntu. If Python 3 is available, the original command also works.
 
 ```sh
 python3 scripts/launch.py
 ```
 
+The first full setup needs internet access. On Ubuntu, the launcher uses apt to install missing Python tools, Node.js, npm, Git and compiler packages. Ubuntu may prompt for your `sudo` password. If dependency installation or the UI build fails, the launcher tries to open the offline demo. You can also open the HTML file directly.
+
 The launcher installs Python dependencies in the project's `.venv/` and builds the web interface on first use. Open the [local app](http://127.0.0.1:8765/) in your browser. Press Ctrl+C in the launch terminal to stop it.
 
-**EvoEF and SAAMBE-3D install and validate automatically in the background on first launch.** Cloning the repository only downloads the project files. Setup requires internet access, Git and a C/C++ compiler. On Ubuntu or Windows with WSL2, install `git` and `build-essential` inside Ubuntu. On macOS, use Xcode Command Line Tools.
+**EvoEF and SAAMBE-3D install and validate automatically in the background on first launch.** Cloning the repository only downloads the project files. Saved results remain available if an engine download fails.
 
 **To view saved results**, select **1JDH 결과 열기** (Open 1JDH results) on the home screen. The [bundled demo](examples/1JDH/) includes the structure and 159 precomputed FoldX, EvoEF and SAAMBE-3D scores across 53 residues. No calculation engines are needed. The Flex ddG sample contains illustrative averages and is excluded from comparisons by default. The initial consensus thresholds are for demonstration only.
 
 | Platform | Launch method |
 | --- | --- |
-| macOS | Run the command above or double-click [HotspotFinder.command](HotspotFinder.command). |
-| Linux | Run the command in a Linux terminal and install engine binaries for your CPU architecture. |
-| Windows | Run the command in an Ubuntu terminal under WSL2. Install the Linux engines inside WSL2 and open the app in your Windows browser. |
+| macOS | Prepare Python 3, Node.js, npm and Xcode Command Line Tools. Run the command above or double-click [HotspotFinder.command](HotspotFinder.command). |
+| Linux | Run `bash scripts/start.sh` on Ubuntu. Prepare dependencies manually on systems without apt. |
+| Windows | Double-click [HotspotFinder.cmd](HotspotFinder.cmd) to launch inside WSL2 Ubuntu and open the app in your Windows browser. |
 
 End-to-end platform verification covers macOS on Apple Silicon. User-reported Windows verification, recorded on 2026-11-28, confirms normal operation of the app and the EvoEF and SAAMBE-3D engines. FoldX and Flex ddG were excluded from that Windows check and remain unverified on Windows. The Windows launch instructions use WSL2. Standalone Linux end-to-end verification remains pending.
 

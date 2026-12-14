@@ -10,23 +10,27 @@ PDB 복합체의 PPI 계면을 찾고, 단일 잔기의 alanine 변이에 따른
 
 ## 실행
 
-저장소를 내려받은 뒤 프로젝트 폴더에서 다음 명령을 실행합니다. 처음 실행할 때는 Python 3(`venv`와 `pip` 포함), Node.js와 npm, 패키지를 내려받을 인터넷 연결이 필요합니다.
+**설치 없이 시연**하려면 GitHub에서 ZIP을 내려받아 압축을 풀고 [HotspotFinder-Demo.html](HotspotFinder-Demo.html)을 더블클릭하세요. 이 파일만 미리 복사해 가도 인터넷, Python, WSL 없이 1JDH의 히트맵, 순위, 잔기 상세, 간략한 3D 구조와 CSV 다운로드를 사용할 수 있습니다. 새 계산이나 CSV 가져오기는 전체 앱에서 진행하세요.
+
+**Windows 전체 앱**은 WSL2에 Ubuntu를 설치하고 최초 사용자 설정을 마친 뒤 [HotspotFinder.cmd](HotspotFinder.cmd)를 더블클릭하세요. Ubuntu가 기본 배포판이어야 합니다. Ubuntu 터미널에서는 프로젝트 폴더에서 `bash scripts/start.sh`를 실행해도 됩니다. Python 3가 있다면 기존 명령도 그대로 사용할 수 있습니다.
 
 ```sh
 python3 scripts/launch.py
 ```
 
+처음 전체 앱을 준비할 때는 인터넷이 필요합니다. Ubuntu에서는 실행기가 필요한 Python 도구, Node.js, npm, Git, 컴파일러를 확인하고 누락된 패키지를 apt로 설치합니다. 이때 Ubuntu의 `sudo` 암호를 요청할 수 있습니다. 앱 의존성 설치나 화면 빌드에 실패하면 오프라인 시연 파일을 엽니다. 자동으로 열리지 않으면 직접 HTML 파일을 여세요.
+
 실행기는 프로젝트의 `.venv/`에 Python 패키지를 설치하고 첫 실행 시 웹 화면을 빌드합니다. 브라우저에서 [로컬 앱](http://127.0.0.1:8765/)을 열 수 있습니다. 종료하려면 실행한 터미널에서 Ctrl+C를 누르세요.
 
-**첫 실행 시 EvoEF와 SAAMBE-3D의 설치와 검증이 백그라운드에서 자동으로 시작됩니다.** `git clone`은 프로젝트 파일만 내려받습니다. 설치에는 인터넷, Git, C/C++ 컴파일러가 필요합니다. Ubuntu와 Windows의 WSL2에서는 Ubuntu 안에 `git`과 `build-essential`을 준비하세요. macOS에서는 Xcode Command Line Tools를 사용합니다.
+**첫 실행 시 EvoEF와 SAAMBE-3D의 설치와 검증이 백그라운드에서 자동으로 시작됩니다.** `git clone`은 프로젝트 파일만 내려받습니다. 엔진 다운로드에 실패해도 앱에서 저장된 결과를 볼 수 있습니다.
 
 **바로 시연하려면** 첫 화면에서 **1JDH 결과 열기**를 누르세요. [시연 데이터](examples/1JDH/)에 구조와 53개 잔기의 FoldX·EvoEF·SAAMBE-3D 계산값 159개가 포함되어 있어 계산 엔진을 설치할 필요가 없습니다. Flex ddG 예시값은 세 도구의 평균으로 만들었으며 기본 비교에서 제외됩니다. 초기 합의 기준은 시연용입니다.
 
 | 환경 | 실행 방법 |
 | --- | --- |
-| macOS | 위 명령을 실행하거나 [HotspotFinder.command](HotspotFinder.command)를 더블클릭합니다. |
-| Linux | Linux 터미널에서 실행하고 CPU 아키텍처에 맞는 엔진 바이너리를 설치합니다. |
-| Windows | WSL2의 Ubuntu 터미널에서 실행합니다. 엔진은 WSL2 안에 Linux용으로 설치하고 화면은 Windows 브라우저에서 엽니다. |
+| macOS | Python 3, Node.js와 npm, Xcode Command Line Tools를 준비한 뒤 위 명령을 실행하거나 [HotspotFinder.command](HotspotFinder.command)를 더블클릭합니다. |
+| Linux | Ubuntu에서 `bash scripts/start.sh`를 실행합니다. apt가 없는 환경은 필요한 패키지를 직접 준비하세요. |
+| Windows | [HotspotFinder.cmd](HotspotFinder.cmd)로 WSL2 Ubuntu에서 실행하고 Windows 브라우저에서 엽니다. |
 
 Apple Silicon 기반 macOS에서 설치부터 계산까지 검증했습니다. 2026-11-28에 전달받은 사용자 검증 결과로 Windows에서도 앱과 EvoEF·SAAMBE-3D의 정상 동작을 확인했습니다. FoldX와 Flex ddG는 이번 Windows 검증에서 제외되어 해당 환경의 검증이 남아 있습니다. Windows 실행 안내는 WSL2를 기준으로 합니다. 독립 Linux 환경의 전체 동작 검증은 남아 있습니다.
 

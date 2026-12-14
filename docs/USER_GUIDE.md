@@ -8,7 +8,11 @@ Choose **Open 1JDH results** to explore saved predictions while the engines inst
 
 ## 1. Launch the app
 
-From the downloaded project directory, run the command below. The first launch needs Python 3 with `venv` and `pip`, Node.js with npm, and internet access. The launcher creates the Python environment, installs dependencies and builds the interface.
+**Offline demo** — Save [HotspotFinder-Demo.html](../HotspotFinder-Demo.html) in advance and open it in a browser. This single file lets you search and sort 53 residues, select rows to inspect the scores and highlighted Cα position, drag to rotate the trace and export the visible rows with all three engine scores. The initial thresholds and Flex ddG averages are illustrative.
+
+**Full app** — Connect to the internet for initial setup. On Windows, set up Ubuntu as the default WSL2 distribution, complete its first-user setup, then double-click [HotspotFinder.cmd](../HotspotFinder.cmd). In an Ubuntu terminal, run `bash scripts/start.sh` from the project folder. The launcher uses apt for missing system dependencies and may prompt for your Ubuntu `sudo` password. If the app dependencies or UI build fail, it tries to open the offline demo. You can also open the HTML file directly.
+
+If you already have Python 3, you can use the following command.
 
 ```sh
 python3 scripts/launch.py
@@ -18,7 +22,7 @@ Leave the terminal open. If the browser does not open automatically, open the [l
 
 On macOS you can also double-click `HotspotFinder.command`. On Linux, launch from a terminal. On Windows, run the command and install engines inside Ubuntu on WSL2, then open the local app in your Windows browser. End-to-end platform testing covers Apple Silicon macOS. User-reported verification recorded on 2026-11-28 also confirms normal operation on Windows, including EvoEF and SAAMBE-3D. FoldX and Flex ddG were excluded from the Windows check. Standalone Linux end-to-end testing remains pending.
 
-EvoEF and SAAMBE-3D install automatically on first launch. Prepare Git and a C/C++ compiler beforehand (`git` and `build-essential` on Ubuntu or WSL2). Keep the server running until **Jobs** shows the installation and validation checks have finished. To skip scheduling new installations, use `HOTSPOT_AUTO_INSTALL=0 python3 scripts/launch.py`.
+EvoEF and SAAMBE-3D install automatically on first launch. On macOS, prepare Python 3, Node.js, npm and Xcode Command Line Tools. Keep the server running until **Jobs** shows the installation and validation checks have finished. To skip scheduling new installations, use `HOTSPOT_AUTO_INSTALL=0 python3 scripts/launch.py`.
 
 ### Quick demo with saved 1JDH results
 

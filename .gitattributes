@@ -1,2 +1,4 @@
 # Preserve the fixed-width PDB records and the source digest in the demo.
 examples/1JDH/1JDH.pdb -text whitespace=-blank-at-eol
+scripts/*.sh text eol=lf
+HotspotFinder.cmd text eol=crlf

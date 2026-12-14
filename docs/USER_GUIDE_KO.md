@@ -8,7 +8,11 @@
 
 ## 1. 앱 실행하기
 
-내려받은 프로젝트 폴더에서 아래 명령을 실행하세요. 처음 실행할 때는 Python 3와 `venv`·`pip`, Node.js와 npm, 인터넷 연결이 필요합니다. 실행 스크립트가 가상환경을 만들고 필요한 패키지를 설치한 뒤 화면을 빌드합니다.
+**오프라인 시연**은 [HotspotFinder-Demo.html](../HotspotFinder-Demo.html) 파일 하나만 있으면 됩니다. 인터넷이 되는 곳에서 미리 저장한 뒤 브라우저에서 열어 보세요. 53개 잔기의 점수를 검색하고 정렬할 수 있으며, 행을 선택하면 상세 결과와 Cα 구조의 위치가 바뀝니다. 구조를 드래그하면 회전합니다. CSV에는 현재 표시된 행의 실제 세 도구 점수가 담깁니다. 초기 합의 기준과 Flex ddG 평균은 시연용입니다.
+
+**전체 앱**은 인터넷이 연결된 상태에서 처음 준비하세요. Windows에서는 WSL2의 기본 배포판을 Ubuntu로 설정하고 최초 사용자 등록을 마친 후, 내려받은 폴더에서 [HotspotFinder.cmd](../HotspotFinder.cmd)를 더블클릭합니다. Ubuntu 터미널에서는 프로젝트 폴더에서 `bash scripts/start.sh`를 실행하세요. 누락된 시스템 패키지는 apt로 설치하며, Ubuntu의 `sudo` 암호를 요청할 수 있습니다. 앱 의존성을 받거나 화면을 빌드하지 못하면 오프라인 파일을 엽니다. 자동으로 열리지 않으면 HTML을 직접 여세요.
+
+이미 Python 3가 있다면 다음 명령도 사용할 수 있습니다.
 
 ```sh
 python3 scripts/launch.py
@@ -18,7 +22,7 @@ python3 scripts/launch.py
 
 macOS에서는 `HotspotFinder.command`를 더블클릭해도 됩니다. Linux에서는 터미널에서 실행하세요. Windows에서는 WSL2의 Ubuntu 터미널에서 앱을 실행하고 엔진도 Ubuntu 안에 설치한 뒤 Windows 브라우저로 접속하세요. Apple Silicon Mac에서 설치부터 분석까지 검증했습니다. 2026-11-28에 전달받은 사용자 검증 결과로 Windows에서도 EvoEF·SAAMBE-3D를 포함한 앱의 정상 동작을 확인했습니다. FoldX와 Flex ddG는 이번 Windows 검증에서 제외되었습니다. 독립 Linux 환경의 전체 동작 검증은 남아 있습니다.
 
-첫 실행 시 EvoEF와 SAAMBE-3D 설치가 자동으로 시작됩니다. Git과 C/C++ 컴파일러를 미리 준비하세요. Ubuntu와 WSL2에서는 `git`과 `build-essential`이 필요합니다. **계산 작업**에서 설치와 검증이 끝날 때까지 서버를 켜 두세요. 새 자동 설치 작업을 등록하지 않으려면 `HOTSPOT_AUTO_INSTALL=0 python3 scripts/launch.py`를 사용하세요.
+첫 실행 시 EvoEF와 SAAMBE-3D 설치가 자동으로 시작됩니다. macOS에서는 Python 3, Node.js와 npm, Xcode Command Line Tools를 준비하세요. **계산 작업**에서 설치와 검증이 끝날 때까지 서버를 켜 두세요. 새 자동 설치 작업을 등록하지 않으려면 `HOTSPOT_AUTO_INSTALL=0 python3 scripts/launch.py`를 사용하세요.
 
 ### 1JDH 저장 결과로 바로 시연하기
 
