@@ -99,6 +99,9 @@ def main():
         prepare()
     except (OSError, subprocess.CalledProcessError) as error:
         print('앱 준비 실패', error, flush=True)
+        if '--windows-launcher' in sys.argv:
+            # The parent CMD can open the HTML even if WSL interop is unavailable.
+            return 20
         return offline_demo()
     os.execv(str(PYTHON), [str(PYTHON), str(ROOT / 'scripts/run.py'), '--open'])
 

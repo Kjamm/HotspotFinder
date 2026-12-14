@@ -46,6 +46,16 @@ def test_failed_bootstrap_opens_bundled_file(launcher, monkeypatch, failure):
     opened.assert_called_once_with(ROOT / 'HotspotFinder-Demo.html')
 
 
+def test_windows_wrapper_handles_fallback_when_linux_setup_fails(launcher, monkeypatch):
+    import browser_open
+    opened = Mock()
+    monkeypatch.setattr(browser_open, 'open_local', opened)
+    monkeypatch.setattr(launcher, 'prepare', Mock(side_effect=FileNotFoundError('npm')))
+    monkeypatch.setattr(sys, 'argv', ['launch.py', '--windows-launcher'])
+    assert launcher.main() == 20
+    opened.assert_not_called()
+
+
 def test_prepared_checkout_does_not_download(launcher, tmp_path, monkeypatch):
     monkeypatch.setattr(launcher, 'FRONTEND', tmp_path)
     (tmp_path / 'dist').mkdir()

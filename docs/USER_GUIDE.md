@@ -10,7 +10,14 @@ Choose **Open 1JDH results** to explore saved predictions while the engines inst
 
 **Offline demo** — Save [HotspotFinder-Demo.html](../HotspotFinder-Demo.html) in advance and open it in a browser. This single file lets you search and sort 53 residues, select rows to inspect the scores and highlighted Cα position, drag to rotate the trace and export the visible rows with all three engine scores. The initial thresholds and Flex ddG averages are illustrative.
 
-**Full app** — Connect to the internet for initial setup. On Windows, set up Ubuntu as the default WSL2 distribution, complete its first-user setup, then double-click [HotspotFinder.cmd](../HotspotFinder.cmd). In an Ubuntu terminal, run `bash scripts/start.sh` from the project folder. The launcher uses apt for missing system dependencies and may prompt for your Ubuntu `sudo` password. If the app dependencies or UI build fail, it tries to open the offline demo. You can also open the HTML file directly.
+**Full app on Windows** — Connect to the internet for initial setup.
+
+1. Extract the entire ZIP and double-click [HotspotFinder.cmd](../HotspotFinder.cmd). If WSL lists Ubuntu or a versioned release such as Ubuntu-24.04, the launcher uses the first match without changing the default distribution.
+2. If Ubuntu is missing, press **I** to install it. The launcher requests administrator approval if WSL needs setup. If prompted to restart, restart Windows and double-click the launcher again. Select **I** again if Ubuntu is still missing.
+3. Create your Ubuntu username and password when prompted. If Ubuntu is not registered yet, open Ubuntu from the Start menu, finish setup and press **R** in the launcher.
+4. The launcher installs missing Ubuntu packages with apt. Enter your Ubuntu password if prompted for `sudo`. If app dependencies or the UI build fail, the launcher tries to open the offline demo.
+
+From an Ubuntu terminal, you can also run `bash scripts/start.sh` in the project directory.
 
 If you already have Python 3, you can use the following command.
 
@@ -26,7 +33,7 @@ EvoEF and SAAMBE-3D install automatically on first launch. On macOS, prepare Pyt
 
 ### Quick demo with saved 1JDH results
 
-1. On Windows, extract the GitHub ZIP, open the project directory in WSL2 Ubuntu and run the launcher above. Allow time for the first dependency download and UI build.
+1. On Windows, use the launcher described above. Allow time for the first package download and UI build.
 2. Select **Open 1JDH results**. Explore the structure and heatmap, then select a row in the ranking table to see its details. The comparison starts with 53 shared residues from FoldX, EvoEF and SAAMBE-3D.
 3. The Flex ddG sample is the mean of the three scores in different units. It illustrates CSV import and is excluded from the default comparison. The initial consensus thresholds are unvalidated examples.
 4. **Recent analyses → 1JDH · Demo** reopens your local copy. Opening the demo again preserves your edits. Deleting that copy and reopening the demo restores the bundled data. Local edits are lost on deletion.
@@ -103,6 +110,10 @@ To trace a score back to the structure, find its original chain, residue number 
 To delete one analysis, select the trash icon next to it under **Recent analyses**. Confirming permanently removes its results, imported scores, and job history. The original PDB and other analyses of that file are preserved. Queued or running jobs must finish or be cancelled first.
 
 ## Troubleshooting
+
+**If Windows setup stops**, read the error and retry with **I** when offered. If the launcher cannot find wsl.exe, check Windows updates. For manual setup, run `wsl --install -d Ubuntu` in Administrator PowerShell. WSL2 inside a Windows VM requires nested virtualization. [Microsoft WSL installation guide](https://learn.microsoft.com/en-us/windows/wsl/install) · [Virtualization troubleshooting](https://learn.microsoft.com/en-us/windows/wsl/troubleshooting)
+
+If the WSL error menu appears, press **R** after setting up Ubuntu to retry the full app, **D** to open the saved demo or **Q** to quit.
 
 | What you see | What to check |
 | --- | --- |

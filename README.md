@@ -12,7 +12,7 @@ HotspotFinder identifies protein–protein interfaces in a PDB complex and compa
 
 **Offline demo** — Extract the GitHub ZIP and double-click [HotspotFinder-Demo.html](HotspotFinder-Demo.html). This single file works without internet, Python or WSL. Explore the saved 1JDH heatmap, rankings, residue details and simplified 3D trace, or download the displayed rows as CSV. New calculations and imports require the full app.
 
-**Full app on Windows** — Set up WSL2 with Ubuntu as the default distribution and complete its initial user setup. Double-click [HotspotFinder.cmd](HotspotFinder.cmd) in the extracted folder. Alternatively, run `bash scripts/start.sh` in the project directory in Ubuntu. If Python 3 is available, the original command also works.
+**Full app on Windows** — Extract the ZIP and double-click [HotspotFinder.cmd](HotspotFinder.cmd). The launcher uses an existing WSL Ubuntu distribution, including versioned releases such as Ubuntu-24.04. If Ubuntu is missing, press **I** to install it and set up WSL if needed. Approve any Windows prompts and create the Ubuntu account when asked. If Windows needs a restart, double-click the launcher again afterwards. In Ubuntu you can also run `bash scripts/start.sh` or, with Python 3 installed, the command below.
 
 ```sh
 python3 scripts/launch.py

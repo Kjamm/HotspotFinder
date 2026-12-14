@@ -12,7 +12,7 @@ PDB 복합체의 PPI 계면을 찾고, 단일 잔기의 alanine 변이에 따른
 
 **설치 없이 시연**하려면 GitHub에서 ZIP을 내려받아 압축을 풀고 [HotspotFinder-Demo.html](HotspotFinder-Demo.html)을 더블클릭하세요. 이 파일만 미리 복사해 가도 인터넷, Python, WSL 없이 1JDH의 히트맵, 순위, 잔기 상세, 간략한 3D 구조와 CSV 다운로드를 사용할 수 있습니다. 새 계산이나 CSV 가져오기는 전체 앱에서 진행하세요.
 
-**Windows 전체 앱**은 WSL2에 Ubuntu를 설치하고 최초 사용자 설정을 마친 뒤 [HotspotFinder.cmd](HotspotFinder.cmd)를 더블클릭하세요. Ubuntu가 기본 배포판이어야 합니다. Ubuntu 터미널에서는 프로젝트 폴더에서 `bash scripts/start.sh`를 실행해도 됩니다. Python 3가 있다면 기존 명령도 그대로 사용할 수 있습니다.
+**Windows 전체 앱**은 ZIP 압축을 푼 뒤 [HotspotFinder.cmd](HotspotFinder.cmd)를 더블클릭하세요. WSL에 Ubuntu 또는 Ubuntu-24.04 같은 버전별 배포판이 등록돼 있으면 바로 실행합니다. 없으면 **I**를 눌러 WSL과 Ubuntu 설치를 시작하세요. 요청 시 관리자 권한을 승인하고 Ubuntu 계정을 만드세요. Windows가 재시작을 요청하면 재시작 후 실행기를 다시 더블클릭하세요. Ubuntu 터미널에서는 프로젝트 폴더에서 `bash scripts/start.sh`를 실행해도 됩니다. Python 3가 있다면 아래 명령도 사용할 수 있습니다.
 
 ```sh
 python3 scripts/launch.py
