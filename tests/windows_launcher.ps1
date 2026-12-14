@@ -67,7 +67,9 @@ exit /b %install%
     }
     Test-Menu 'Q' '[I] Install Ubuntu' 'DEMO_OPEN|--install|--distribution'
     Test-Menu 'D' 'DEMO_OPEN' '--install|--distribution'
-    $appArgs = '--cd "' + $dir + '\." --exec bash scripts/start.sh --windows-launcher'
+    # TEMP may contain an 8.3 alias (RUNNER~1). Compare the path as CMD sees it.
+    $cmdDir = cmd.exe /d /c cd
+    $appArgs = '--cd "' + $cmdDir + '\." --exec bash scripts/start.sh --windows-launcher'
     Test-Menu 'Q' "--distribution Ubuntu-24.04 $appArgs" '--install|Choose I' -existing Ubuntu-24.04
     Test-Menu 'I' @('--install -d Ubuntu --no-launch',"--distribution Ubuntu $appArgs") '--component|DEMO_OPEN'
     Test-Menu 'IQ' 'Restart Windows' '--install|--distribution' -version 1 -component 3010
@@ -75,6 +77,8 @@ exit /b %install%
     Test-Menu 'ID' @('Exit code -1','DEMO_OPEN') '--distribution' -install -1
     Test-Menu 'Q' 'Exit code -1' '--install|Choose I' -existing Ubuntu -launch -1
     Test-Menu 'Q' 'DEMO_OPEN' '--install|Choose I' -existing Ubuntu -launch 20
+    # The last negative test intentionally makes cmd.exe exit with code 1.
+    exit 0
 } finally {
     Pop-Location
     Remove-Item -LiteralPath $dir -Recurse -Force

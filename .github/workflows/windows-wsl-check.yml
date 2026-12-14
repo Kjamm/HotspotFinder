@@ -15,11 +15,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Test the CMD menus without installing anything
-        id: menus
-        continue-on-error: true
-        run: ./tests/windows_launcher.ps1
-
       - name: Prepare Ubuntu on WSL 2
         uses: Vampire/setup-wsl@4c48163d9f981914dd8caa0fc335fe19cca5bff4 # v7.2.0
         with:
@@ -27,7 +22,7 @@ jobs:
           wsl-version: 2
           use-cache: false
 
-      - name: Verify real wsl.exe can start the CMD probe in a path with spaces
+      - name: Check actual CMD launch in a path with spaces and test fallback menus
         run: |
           wsl.exe --list --verbose
           $kernel = wsl.exe --exec uname -r
@@ -62,7 +57,3 @@ jobs:
             Get-Content out.log,err.log -Tail 30
             if (!$cmd.HasExited) { taskkill.exe /PID $cmd.Id /T /F | Out-Null }
           }
-
-      - name: Check menu test outcome
-        if: steps.menus.outcome == 'failure'
-        run: throw 'Windows menu tests failed'
