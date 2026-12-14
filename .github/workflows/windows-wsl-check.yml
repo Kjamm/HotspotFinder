@@ -63,25 +63,36 @@ jobs:
             RedirectStandardOutput = "$PWD\out.log"
             RedirectStandardError = "$PWD\err.log"
           }
-          $cmd = Start-Process cmd.exe -WorkingDirectory $env:PROJECT -ArgumentList '/d /c HotspotFinder.cmd' @options
-          try {
-            $deadline = (Get-Date).AddMinutes(15)
-            while ($true) {
-              if ($cmd.HasExited) { throw "Launcher exited early ($($cmd.ExitCode))" }
-              if ((Get-Date) -gt $deadline) { throw 'Timed out waiting for the app' }
-              try {
-                $health = Invoke-RestMethod http://127.0.0.1:8765/api/health -TimeoutSec 3
-                if ($health.status -eq 'ok' -and $health.local_only) { break }
-              } catch { }
-              Start-Sleep -Seconds 5
+          foreach ($attempt in @('first', 'restart')) {
+            $cmd = Start-Process cmd.exe -WorkingDirectory $env:PROJECT -ArgumentList '/d /c HotspotFinder.cmd' @options
+            try {
+              $deadline = (Get-Date).AddMinutes(15)
+              while ($true) {
+                if ($cmd.HasExited) { throw "Launcher exited early ($($cmd.ExitCode))" }
+                if ((Get-Date) -gt $deadline) { throw 'Timed out waiting for the app' }
+                try {
+                  $health = Invoke-RestMethod http://127.0.0.1:8765/api/health -TimeoutSec 3
+                  if ($health.status -eq 'ok' -and $health.local_only) { break }
+                } catch { }
+                Start-Sleep -Milliseconds 500
+              }
+              Write-Output "Ready on $attempt in $([math]::Round(((Get-Date) - $cmd.StartTime).TotalSeconds)) seconds"
+              if (Test-Path "$env:PROJECT\.venv") { throw 'Virtualenv leaked onto the Windows drive' }
+              wsl.exe --distribution Ubuntu-24.04 --exec bash -ec 'cd ~/.local/share/hotspotfinder/windows/* && test -f .venv/bin/python && test -f frontend/dist/index.html && test ! -d frontend/node_modules'
+              if ($LASTEXITCODE -ne 0) { throw 'Expected Ubuntu workspace with prebuilt UI' }
+              $demo = Invoke-RestMethod http://127.0.0.1:8765/api/demo -Method Post -Headers @{'X-Hotspot-Client'='local-ui'}
+              if ($attempt -eq 'first') {
+                $originalId = $demo.id
+                if (!$originalId) { throw 'No demo ID' }
+              } elseif ($demo.id -ne $originalId) {
+                throw 'The saved analysis ID changed after restart'
+              }
+              node tests/windows_browser.cjs
+              if ($LASTEXITCODE -ne 0) { throw 'Browser verification failed' }
+            } finally {
+              Get-Content out.log,err.log -Tail 30
+              # This job owns the disposable distro. Restart it to exclude a leftover server.
+              wsl.exe --terminate Ubuntu-24.04
+              if (!$cmd.WaitForExit(15000)) { throw 'Launcher did not stop' }
             }
-            Write-Output "Ready in $([math]::Round(((Get-Date) - $cmd.StartTime).TotalSeconds)) seconds"
-            if (Test-Path "$env:PROJECT\.venv") { throw 'Virtualenv leaked onto the Windows drive' }
-            wsl.exe --distribution Ubuntu-24.04 --exec bash -ec 'cd ~/.local/share/hotspotfinder/windows/* && test -f .venv/bin/python && test -f frontend/dist/index.html && test ! -d frontend/node_modules'
-            if ($LASTEXITCODE -ne 0) { throw 'Expected Ubuntu workspace with prebuilt UI' }
-            node tests/windows_browser.cjs
-            if ($LASTEXITCODE -ne 0) { throw 'Browser verification failed' }
-          } finally {
-            Get-Content out.log,err.log -Tail 30
-            if (!$cmd.HasExited) { taskkill.exe /PID $cmd.Id /T /F | Out-Null }
           }

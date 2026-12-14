@@ -12,10 +12,11 @@ Choose **Open 1JDH results** to explore saved predictions while the engines inst
 
 **Full app on Windows** — Connect to the internet for initial setup.
 
-1. Extract the entire ZIP and double-click [HotspotFinder.cmd](../HotspotFinder.cmd). If WSL lists Ubuntu or a versioned release such as Ubuntu-24.04, the launcher uses the first match without changing the default distribution.
+1. Clone the repository or extract the entire ZIP, then double-click [HotspotFinder.cmd](../HotspotFinder.cmd). If WSL lists Ubuntu or a versioned release such as Ubuntu-24.04, the launcher uses the first match without changing the default distribution.
 2. If Ubuntu is missing, press **I** to install it. The launcher requests administrator approval if WSL needs setup. If prompted to restart, restart Windows and double-click the launcher again. Select **I** again if Ubuntu is still missing.
 3. Create your Ubuntu username and password when prompted. If Ubuntu is not registered yet, open Ubuntu from the Start menu, finish setup and press **R** in the launcher.
-4. The launcher installs missing Ubuntu packages with apt. Enter your Ubuntu password if prompted for `sudo`. If app dependencies or the UI build fail, the launcher tries to open the offline demo.
+4. The launcher installs missing Ubuntu packages with apt. Enter your Ubuntu password if prompted for `sudo`. Both the clone and ZIP include the web interface. Normal startup needs no Node.js or npm. If dependency setup fails, the launcher tries to open the offline demo.
+5. The CMD launcher shows the Ubuntu workspace under `~/.local/share/hotspotfinder/windows/<id>/`. Reopen the same Windows folder to reuse its environment and analyses. A different project path gets a separate workspace. Existing data directories in older Windows checkouts stay in place.
 
 From an Ubuntu terminal, you can also run `bash scripts/start.sh` in the project directory.
 
@@ -29,11 +30,11 @@ Leave the terminal open. If the browser does not open automatically, open the [l
 
 On macOS you can also double-click `HotspotFinder.command`. On Linux, launch from a terminal. On Windows, run the command and install engines inside Ubuntu on WSL2, then open the local app in your Windows browser. End-to-end platform testing covers Apple Silicon macOS. User-reported verification recorded on 2026-11-28 also confirms normal operation on Windows, including EvoEF and SAAMBE-3D. FoldX and Flex ddG were excluded from the Windows check. Standalone Linux end-to-end testing remains pending.
 
-EvoEF and SAAMBE-3D install automatically on first launch. On macOS, prepare Python 3, Node.js, npm and Xcode Command Line Tools. Keep the server running until **Jobs** shows the installation and validation checks have finished. To skip scheduling new installations, use `HOTSPOT_AUTO_INSTALL=0 python3 scripts/launch.py`.
+EvoEF and SAAMBE-3D install automatically on first launch. On macOS, prepare Python 3 and Xcode Command Line Tools. Keep the server running until **Jobs** shows the installation and validation checks have finished. To skip scheduling new installations, use `HOTSPOT_AUTO_INSTALL=0 python3 scripts/launch.py`.
 
 ### Quick demo with saved 1JDH results
 
-1. On Windows, use the launcher described above. Allow time for the first package download and UI build.
+1. On Windows, use the launcher described above. Allow time for the first Python and system package downloads.
 2. Select **Open 1JDH results**. Explore the structure and heatmap, then select a row in the ranking table to see its details. The comparison starts with 53 shared residues from FoldX, EvoEF and SAAMBE-3D.
 3. The Flex ddG sample is the mean of the three scores in different units. It illustrates CSV import and is excluded from the default comparison. The initial consensus thresholds are unvalidated examples.
 4. **Recent analyses → 1JDH · Demo** reopens your local copy. Opening the demo again preserves your edits. Deleting that copy and reopening the demo restores the bundled data. Local edits are lost on deletion.
@@ -105,7 +106,7 @@ Select **mCSM-PPI2** in the import panel for externally computed results. Its na
 | **Results analysis → Comparison CSV** | The current comparison of shared completed residues, including ranks, SD and configuration fingerprints. The link appears when the comparison has shared results. |
 | **Per-residue results → Full archive** | A ZIP with the original and normalized PDBs, residue mapping, analysis settings, results and available job files. |
 
-To trace a score back to the structure, find its original chain, residue number and insertion code in `residue_mapping.csv`. Read the engine chain and number on the same row, then inspect the corresponding `jobs/<job-id>/result.json`. Reopen saved analyses from **Recent analyses**. The default local data directory is `.hotspotfinder/` under the project.
+To trace a score back to the structure, find its original chain, residue number and insertion code in `residue_mapping.csv`. Read the engine chain and number on the same row, then inspect the corresponding `jobs/<job-id>/result.json`. Reopen saved analyses from **Recent analyses**. The default local data directory is `.hotspotfinder/` under the active workspace.
 
 To delete one analysis, select the trash icon next to it under **Recent analyses**. Confirming permanently removes its results, imported scores, and job history. The original PDB and other analyses of that file are preserved. Queued or running jobs must finish or be cancelled first.
 

@@ -1,6 +1,6 @@
 # HotspotFinder 개발 기록
 
-기준일 2026-11-28
+기준일 2026-12-14
 
 [English README](../README.md) · [한국어 README](../README_KO.md) · [사용 가이드](USER_GUIDE_KO.md)
 
@@ -12,7 +12,7 @@ PDB 복합체에서 계면 잔기를 찾고, 여러 계산 도구의 alanine sca
 
 | 고민 | 선택과 이유 | 현재 고려할 점 |
 | --- | --- | --- |
-| 개인 컴퓨터에서 어떻게 실행할 것인가 | 브라우저 UI, 로컬 FastAPI 서버, 독립 worker, SQLite로 구성했다. 실행기는 가상환경과 첫 화면 빌드를 준비한다. | 엔진에 따라 컴파일러와 별도 데이터 파일이 필요하다. |
+| 개인 컴퓨터에서 어떻게 실행할 것인가 | 브라우저 UI, 로컬 FastAPI 서버, 독립 worker, SQLite로 구성했다. 실행기는 Python 가상환경을 준비하고 저장소에 포함된 화면을 연다. | 엔진에 따라 컴파일러와 별도 데이터 파일이 필요하다. |
 | 계산 도구를 어디까지 자동 설치할 것인가 | EvoEF와 SAAMBE-3D는 자동 설치 경로를 제공한다. FoldX와 Rosetta는 사용자가 받은 공식 배포 파일을 설치하거나 기존 실행 경로를 연결한다. | 배포 조건과 운영체제·CPU에 맞는 실행 파일을 확인해야 한다. |
 | 설치 부담이 큰 도구를 유지할 것인가 | BudeAlaScan은 환경 준비 부담에 대한 사용자 피드백으로 통합 대상에서 제거했다. 설정, 실행 코드, 결과 열과 사용 문서도 정리했다. | 이 문서의 언급은 제거 결정을 기록하기 위한 것이다. |
 | 오래 걸리는 계산을 어떻게 사용할 것인가 | Flex ddG는 선택 후보의 후속 분석으로 실행하며, 서버에서 얻은 결과는 CSV로 가져올 수 있다. | Flex ddG의 실제 로컬 실행 전체 검증은 남아 있다. |
@@ -28,7 +28,9 @@ PDB 복합체에서 계면 잔기를 찾고, 여러 계산 도구의 alanine sca
 HotspotFinder/
 ├── README.md / README_KO.md       실행·기능·검증 범위 안내
 ├── HotspotFinder.command          macOS 실행 진입점
-├── requirements.txt               Python 의존성
+├── HotspotFinder.cmd              Windows 실행 진입점
+├── requirements-runtime.txt       앱 실행 의존성
+├── requirements.txt               실행 및 개발 테스트 의존성
 ├── backend/hotspotfinder/
 │   ├── app.py                     API와 분석 생성, 결과 집계, 내보내기
 │   ├── structure.py               PDB 파싱, 계면 탐색, 잔기 매핑
@@ -42,6 +44,7 @@ HotspotFinder/
 │   ├── analytics.py               공통 잔기 비교, 순위, 상관, 후보 겹침
 │   └── protocols/flex-ddg.xml     RosettaScripts 계산 프로토콜
 ├── frontend/
+│   ├── dist/                      배포용 웹 화면
 │   ├── package.json               UI 의존성과 빌드 명령
 │   ├── vite.config.ts             개발 서버와 API 프록시
 │   └── src/
@@ -92,14 +95,14 @@ HotspotFinder/
 
 ### 프로세스와 요청
 
-1. `launch.py`가 `.venv`와 필요한 의존성을 준비한다. `frontend/dist`가 없으면 UI를 빌드한다.
+1. Windows CMD에서 실행하면 `scripts/windows_runtime.py`가 Ubuntu 홈에 실행 파일을 동기화한다. `launch.py`가 `.venv`와 필요한 실행 의존성을 준비한다. `frontend/dist`가 없으면 UI를 빌드한다.
 2. `run.py`가 `127.0.0.1:8765`에서 Uvicorn과 FastAPI를 실행한다.
 3. API의 시작 처리에서 별도 Python worker 프로세스를 실행한다.
 4. 브라우저가 분석 생성·실행 요청을 보내면 API가 입력을 검증하고 SQLite에 작업을 등록한다.
 5. worker가 작업을 가져와 스레드 풀에서 관리하고, 각 엔진은 하위 프로세스로 실행한다.
 6. 브라우저는 작업 상태와 결과를 주기적으로 조회한다. 브라우저를 닫아도 로컬 서버와 worker가 실행 중이면 계산은 계속된다.
 
-UI 소스를 바꾼 뒤에는 `npm --prefix frontend run build`로 다시 빌드한다. 실행기는 기존 `dist`의 소스 변경 여부를 검사하지 않는다. 백엔드 코드를 바꾼 뒤에는 실행 중인 서버를 다시 시작해야 새 코드가 적용된다. [실행기](../scripts/launch.py) · [서버 진입점](../scripts/run.py) · [worker](../backend/hotspotfinder/worker.py)
+`main`에 프론트엔드 변경 사항이 올라오면 GitHub Actions가 빌드 결과를 갱신한다. 로컬에서 UI 소스를 바꾼 뒤에는 `npm --prefix frontend run build`로 다시 빌드한다. 실행기는 기존 `dist`의 소스 변경 여부를 검사하지 않는다. 백엔드 코드를 바꾼 뒤에는 실행 중인 서버를 다시 시작해야 새 코드가 적용된다. [실행기](../scripts/launch.py) · [서버 진입점](../scripts/run.py) · [worker](../backend/hotspotfinder/worker.py)
 
 ### 구조, 분석, 작업, 반복
 
@@ -253,7 +256,7 @@ API 테스트는 `tmp_path`와 `monkeypatch`로 임시 저장소를 사용한다
 
 ### 브라우저와 실제 CSV 검증
 
-개발 중 Playwright와 headless Edge로 브라우저를 조작했다. 임시 서버·DB를 사용한 기능 검증과 실제 로컬 화면의 읽기 전용 레이아웃 확인을 진행했다. 브라우저 검증 스크립트는 작업별 임시 파일로 실행했으며 현재 저장소의 pytest나 npm 명령에 포함된 지속적 테스트 스위트는 아니다.
+개발 중 Playwright와 headless Edge로 브라우저를 조작했다. 임시 서버·DB를 사용한 기능 검증과 실제 로컬 화면의 읽기 전용 레이아웃 확인을 진행했다. 브라우저 검증 스크립트는 작업별 임시 파일로 실행했으며 Windows 검증 브랜치에서는 별도로 Chrome에서 저장된 시연을 여는 테스트를 실행한다.
 
 | 재현 순서 | 확인할 결과 |
 | --- | --- |

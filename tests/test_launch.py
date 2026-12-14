@@ -80,3 +80,63 @@ def test_offline_snapshot_matches_saved_analysis(client):
         assert item['values'] == [row['scores'][e]['value'] for e in ('foldx', 'evoef', 'saambe3d')]
         assert item['consensus'] == row['consensus']
     assert store.claim() is None
+
+
+def test_bundled_ui_skips_node_and_npm_on_first_launch(launcher, monkeypatch):
+    import re
+    bundle = ROOT / 'frontend/dist'
+    assets = re.findall(r'(?:src|href)="/(assets/[^"]+)"', (bundle / 'index.html').read_text())
+    assert assets and all((bundle / name).is_file() for name in assets)
+    monkeypatch.setattr(launcher, 'works', lambda _: False)
+    apt, run = Mock(), Mock()
+    monkeypatch.setattr(launcher, 'install_missing_packages', apt)
+    monkeypatch.setattr(launcher, 'build_frontend', Mock(side_effect=AssertionError('UI build')))
+    monkeypatch.setattr(subprocess, 'run', run)
+    launcher.prepare()
+    apt.assert_called_once_with(False, True)
+    assert run.call_args.args[0][-1] == 'requirements-runtime.txt'
+
+
+def test_windows_runtime_refresh_preserves_state_and_excludes_host_dependencies(launcher, tmp_path):
+    from windows_runtime import stage
+
+    source, home = tmp_path / 'Windows Desktop', tmp_path / 'Ubuntu'
+    def write(path, text='original'):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+    for file in ('requirements-runtime.txt', 'backend/app.py', 'scripts/run.py', 'examples/demo',
+                 'third_party/sources.json', 'frontend/dist/index.html', 'frontend/dist/assets/old.js',
+                 'frontend/node_modules/bad', '.venv/bad', '.git/config', 'backend/__pycache__/bad'):
+        write(source / file)
+    first = stage(source, home)
+    assert home in first.parents
+    for file in ('frontend/node_modules', '.venv', '.git', 'backend/__pycache__'):
+        assert not (first / file).exists()
+    persistent = ['.venv/bin/python', '.hotspotfinder/state.sqlite',
+                  '.hotspotfinder/installations/example', '.engines/local']
+    for file in persistent:
+        write(first / file)
+    (source / 'frontend/dist/assets/old.js').unlink()
+    write(source / 'frontend/dist/assets/new.js')
+    write(source / 'frontend/dist/index.html', 'new')
+    write(source / 'backend/app.py', 'new')
+    assert stage(source, home) == first
+    assert not (first / 'frontend/dist/assets/old.js').exists()
+    assert (first / 'frontend/dist/assets/new.js').is_file()
+    assert (first / 'frontend/dist/index.html').read_text() == 'new'
+    assert (first / 'backend/app.py').read_text() == 'new'
+    assert all((first / file).read_text() == 'original' for file in persistent)
+
+
+def test_windows_runtime_reuses_existing_windows_data(launcher, tmp_path):
+    from windows_runtime import stage
+    source = tmp_path / 'checkout'
+    for folder in ['.hotspotfinder', '.engines', 'backend', 'scripts', 'third_party',
+                   'examples', 'frontend/dist']:
+        (source / folder).mkdir(parents=True)
+    (source / 'requirements-runtime.txt').touch()
+    (source / 'frontend/dist/index.html').touch()
+    local = stage(source, tmp_path / 'home')
+    for folder in ['.hotspotfinder', '.engines']:
+        assert (local / folder).samefile(source / folder)

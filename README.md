@@ -12,15 +12,17 @@ HotspotFinder identifies protein–protein interfaces in a PDB complex and compa
 
 **Offline demo** — Extract the GitHub ZIP and double-click [HotspotFinder-Demo.html](HotspotFinder-Demo.html). This single file works without internet, Python or WSL. Explore the saved 1JDH heatmap, rankings, residue details and simplified 3D trace, or download the displayed rows as CSV. New calculations and imports require the full app.
 
-**Full app on Windows** — Extract the ZIP and double-click [HotspotFinder.cmd](HotspotFinder.cmd). The launcher uses an existing WSL Ubuntu distribution, including versioned releases such as Ubuntu-24.04. If Ubuntu is missing, press **I** to install it and set up WSL if needed. Approve any Windows prompts and create the Ubuntu account when asked. If Windows needs a restart, double-click the launcher again afterwards. In Ubuntu you can also run `bash scripts/start.sh` or, with Python 3 installed, the command below.
+**Full app on Windows** — Clone the repository or extract the ZIP, then double-click [HotspotFinder.cmd](HotspotFinder.cmd). The launcher uses an existing WSL Ubuntu distribution, including versioned releases such as Ubuntu-24.04. If Ubuntu is missing, press **I** to install it and set up WSL if needed. Approve any Windows prompts and create the Ubuntu account when asked. If Windows needs a restart, double-click the launcher again afterwards. In Ubuntu you can also run `bash scripts/start.sh` or, with Python 3 installed, the command below.
 
 ```sh
 python3 scripts/launch.py
 ```
 
-The first full setup needs internet access. On Ubuntu, the launcher uses apt to install missing Python tools, Node.js, npm, Git and compiler packages. Ubuntu may prompt for your `sudo` password. If dependency installation or the UI build fails, the launcher tries to open the offline demo. You can also open the HTML file directly.
+Both `git clone` and GitHub **Download ZIP** include the built interface in `frontend/dist/`. Normal startup skips Node.js, npm and the UI build. The first setup needs internet access for Python dependencies and any missing system packages. On Ubuntu, the launcher uses apt and may ask for your `sudo` password. If setup fails, the saved demo is available directly from the HTML file.
 
-The launcher installs Python dependencies in the project's `.venv/` and builds the web interface on first use. Open the [local app](http://127.0.0.1:8765/) in your browser. Press Ctrl+C in the launch terminal to stop it.
+On Windows, the CMD launcher copies the application to `~/.local/share/hotspotfinder/windows/<id>/` in Ubuntu. Each Windows project folder has its own workspace, shown in the console. Keep using the same folder to reuse the Python environment, saved analyses and tools. Existing `.hotspotfinder/` and `.engines/` directories in the original folder remain linked in place. On macOS and Linux the runtime stays in the project directory.
+
+Open the [local app](http://127.0.0.1:8765/) in your browser. Press Ctrl+C in the launch terminal to stop it.
 
 **EvoEF and SAAMBE-3D install and validate automatically in the background on first launch.** Cloning the repository only downloads the project files. Saved results remain available if an engine download fails.
 
@@ -28,7 +30,7 @@ The launcher installs Python dependencies in the project's `.venv/` and builds t
 
 | Platform | Launch method |
 | --- | --- |
-| macOS | Prepare Python 3, Node.js, npm and Xcode Command Line Tools. Run the command above or double-click [HotspotFinder.command](HotspotFinder.command). |
+| macOS | Prepare Python 3 and Xcode Command Line Tools. Run the command above or double-click [HotspotFinder.command](HotspotFinder.command). |
 | Linux | Run `bash scripts/start.sh` on Ubuntu. Prepare dependencies manually on systems without apt. |
 | Windows | Double-click [HotspotFinder.cmd](HotspotFinder.cmd) to launch inside WSL2 Ubuntu and open the app in your Windows browser. |
 
@@ -97,10 +99,14 @@ To trace an exported score, find the residue in `residue_mapping.csv`, then insp
 
 ## Development checks
 
-Run the automated tests after the launcher has prepared the Python environment.
+From a development checkout, install the test dependencies before running pytest. To rebuild the interface locally, use Node.js 22 and npm. The [frontend workflow](.github/workflows/frontend-bundle.yml) rebuilds the UI when frontend sources change on `main` and commits changed assets to `frontend/dist/`. The repository must allow GitHub Actions to push to `main`. If a branch rule prevents this, include the rebuilt files in your own commit.
 
 ```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/pytest -q
+npm --prefix frontend ci
+npm --prefix frontend run build
 ```
 
 With the app running, the following command installs EvoEF, runs an example through the app, compares its scores with direct engine output and checks the export.

@@ -12,15 +12,17 @@ PDB 복합체의 PPI 계면을 찾고, 단일 잔기의 alanine 변이에 따른
 
 **설치 없이 시연**하려면 GitHub에서 ZIP을 내려받아 압축을 풀고 [HotspotFinder-Demo.html](HotspotFinder-Demo.html)을 더블클릭하세요. 이 파일만 미리 복사해 가도 인터넷, Python, WSL 없이 1JDH의 히트맵, 순위, 잔기 상세, 간략한 3D 구조와 CSV 다운로드를 사용할 수 있습니다. 새 계산이나 CSV 가져오기는 전체 앱에서 진행하세요.
 
-**Windows 전체 앱**은 ZIP 압축을 푼 뒤 [HotspotFinder.cmd](HotspotFinder.cmd)를 더블클릭하세요. WSL에 Ubuntu 또는 Ubuntu-24.04 같은 버전별 배포판이 등록돼 있으면 바로 실행합니다. 없으면 **I**를 눌러 WSL과 Ubuntu 설치를 시작하세요. 요청 시 관리자 권한을 승인하고 Ubuntu 계정을 만드세요. Windows가 재시작을 요청하면 재시작 후 실행기를 다시 더블클릭하세요. Ubuntu 터미널에서는 프로젝트 폴더에서 `bash scripts/start.sh`를 실행해도 됩니다. Python 3가 있다면 아래 명령도 사용할 수 있습니다.
+**Windows 전체 앱**은 저장소를 복제하거나 ZIP 압축을 푼 뒤 [HotspotFinder.cmd](HotspotFinder.cmd)를 더블클릭하세요. WSL에 Ubuntu 또는 Ubuntu-24.04 같은 버전별 배포판이 등록돼 있으면 바로 실행합니다. 없으면 **I**를 눌러 WSL과 Ubuntu 설치를 시작하세요. 요청 시 관리자 권한을 승인하고 Ubuntu 계정을 만드세요. Windows가 재시작을 요청하면 재시작 후 실행기를 다시 더블클릭하세요. Ubuntu 터미널에서는 프로젝트 폴더에서 `bash scripts/start.sh`를 실행해도 됩니다. Python 3가 있다면 아래 명령도 사용할 수 있습니다.
 
 ```sh
 python3 scripts/launch.py
 ```
 
-처음 전체 앱을 준비할 때는 인터넷이 필요합니다. Ubuntu에서는 실행기가 필요한 Python 도구, Node.js, npm, Git, 컴파일러를 확인하고 누락된 패키지를 apt로 설치합니다. 이때 Ubuntu의 `sudo` 암호를 요청할 수 있습니다. 앱 의존성 설치나 화면 빌드에 실패하면 오프라인 시연 파일을 엽니다. 자동으로 열리지 않으면 직접 HTML 파일을 여세요.
+`git clone`과 GitHub의 **Download ZIP**에는 빌드된 화면이 `frontend/dist/`에 포함됩니다. 일반 실행에는 Node.js와 npm이 필요 없습니다. 처음 실행할 때는 Python 의존성과 누락된 시스템 패키지를 받기 위해 인터넷이 필요합니다. Ubuntu에서 apt를 실행할 때 `sudo` 암호를 요청할 수 있습니다. 설치가 중단되면 HTML 파일에서 저장된 시연을 바로 열 수 있습니다.
 
-실행기는 프로젝트의 `.venv/`에 Python 패키지를 설치하고 첫 실행 시 웹 화면을 빌드합니다. 브라우저에서 [로컬 앱](http://127.0.0.1:8765/)을 열 수 있습니다. 종료하려면 실행한 터미널에서 Ctrl+C를 누르세요.
+Windows에서는 CMD 실행기가 Ubuntu의 `~/.local/share/hotspotfinder/windows/<id>/`에 실행 파일을 복사합니다. 콘솔에 표시되는 작업 폴더는 Windows 프로젝트 경로마다 다릅니다. 같은 폴더에서 다시 실행하면 Python 환경, 분석 기록, 설치된 도구를 재사용합니다. 기존 프로젝트에 `.hotspotfinder/`나 `.engines/`가 있으면 원래 위치에 연결해 계속 사용합니다. macOS와 Linux에서는 프로젝트 폴더에서 실행합니다.
+
+브라우저에서 [로컬 앱](http://127.0.0.1:8765/)을 열 수 있습니다. 종료하려면 실행한 터미널에서 Ctrl+C를 누르세요.
 
 **첫 실행 시 EvoEF와 SAAMBE-3D의 설치와 검증이 백그라운드에서 자동으로 시작됩니다.** `git clone`은 프로젝트 파일만 내려받습니다. 엔진 다운로드에 실패해도 앱에서 저장된 결과를 볼 수 있습니다.
 
@@ -28,7 +30,7 @@ python3 scripts/launch.py
 
 | 환경 | 실행 방법 |
 | --- | --- |
-| macOS | Python 3, Node.js와 npm, Xcode Command Line Tools를 준비한 뒤 위 명령을 실행하거나 [HotspotFinder.command](HotspotFinder.command)를 더블클릭합니다. |
+| macOS | Python 3와 Xcode Command Line Tools를 준비한 뒤 위 명령을 실행하거나 [HotspotFinder.command](HotspotFinder.command)를 더블클릭합니다. |
 | Linux | Ubuntu에서 `bash scripts/start.sh`를 실행합니다. apt가 없는 환경은 필요한 패키지를 직접 준비하세요. |
 | Windows | [HotspotFinder.cmd](HotspotFinder.cmd)로 WSL2 Ubuntu에서 실행하고 Windows 브라우저에서 엽니다. |
 
@@ -101,10 +103,14 @@ FastAPI 서비스와 별도 계산 프로세스가 로컬 SQLite 작업 대기�
 
 ## 개발 환경 검증
 
-실행기가 Python 환경을 준비한 뒤 자동 테스트를 실행합니다.
+개발용 프로젝트에서 테스트 의존성을 설치한 뒤 pytest를 실행하세요. 로컬에서 화면을 다시 빌드할 때는 Node.js 22와 npm을 사용합니다. `main`의 화면 소스가 바뀌면 [프론트엔드 자동 빌드](.github/workflows/frontend-bundle.yml)가 실행되어 변경된 `frontend/dist/`를 커밋합니다. 저장소에서 GitHub Actions의 `main` 푸시가 허용되어야 합니다. 브랜치 규칙으로 차단되는 경우 로컬에서 빌드한 파일을 커밋에 포함하세요.
 
 ```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/pytest -q
+npm --prefix frontend ci
+npm --prefix frontend run build
 ```
 
 앱을 실행한 상태에서 다음 명령으로 EvoEF를 설치하고 예제를 계산합니다. 앱의 점수를 엔진 직접 실행 결과와 비교하고 내보낸 파일도 확인합니다.
