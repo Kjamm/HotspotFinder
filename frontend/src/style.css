@@ -570,15 +570,36 @@ main {
 .status-dot.succeeded:before {
   background: var(--success);
 }
-.status-dot.failed {
+.status-dot.failed,
+.status-dot.install_failed {
   color: var(--danger);
 }
-.status-dot.failed:before {
+.status-dot.failed:before,
+.status-dot.install_failed:before {
   background: var(--danger);
 }
+.setup-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  background: #eff6fc;
+  color: #34536c;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.setup-progress .text-button {
+  margin-left: auto;
+}
+.status-dot.install_running,
+.status-dot.validation_running,
 .status-dot.running {
   color: var(--warning);
 }
+.status-dot.install_running:before,
+.status-dot.validation_running:before,
 .status-dot.running:before {
   background: var(--warning);
 }

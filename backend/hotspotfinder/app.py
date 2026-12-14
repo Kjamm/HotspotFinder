@@ -22,12 +22,16 @@ from pydantic import BaseModel, Field
 
 from . import engines, store, structure, analytics, registry, saambe, csv_import, demo
 
+AUTO_ENGINES = ('evoef', 'saambe3d')
+
 
 @asynccontextmanager
 async def lifespan(app):
     store.init()
     worker = None
     if os.environ.get('HOTSPOT_NO_WORKER') != '1':
+        if os.environ.get('HOTSPOT_AUTO_INSTALL', '1') != '0':
+            queue_first_run_installations()
         log = (store.DATA / 'worker.log').open('a')
         worker = subprocess.Popen([sys.executable, '-m', 'hotspotfinder.worker'], stdout=log, stderr=log)
     yield
@@ -247,15 +251,36 @@ def ensure_no_installation(id_):
         raise HTTPException(409, '엔진 설치가 진행 중입니다. 완료 후 다시 실행하세요.')
 
 
-def queue_installation(id_, archive=None):
+def queue_installation(id_, archive=None, *, startup=False):
     ensure_engine_idle(id_)
     payload = {'install': True, 'archive': archive, 'residues': [], 'repeat': 1, 'planned_repeats': 1, 'timeout': 7200}
+    if startup:
+        payload['startup'] = True
     return {'jobs': [store.enqueue('installation', id_, payload, 'install-' + store.uid())]}
+
+
+def queue_first_run_installations():
+    # Reuse the normal installer and validation queue. A saved configuration
+    # (including an intentionally cleared one) always belongs to the user.
+    for engine in AUTO_ENGINES:
+        with store.lock_engines([engine]):
+            if any(c['id'] == engine for c in store.listing('engine')):
+                continue
+            previous = next((j for j in reversed(store.jobs('installation')) if j['engine'] == engine), None)
+            if previous:
+                # A graceful server shutdown can interrupt a download. Only
+                # restart that case, never a user cancellation or failed job.
+                if not (previous['payload'].get('startup') and previous['status'] == 'cancelled'
+                        and not previous['cancel']):
+                    continue
+            if any(j['engine'] == engine and j['status'] in ('queued', 'running') for j in store.jobs()):
+                continue
+            queue_installation(engine, startup=True)
 
 
 @app.post('/api/engines/{id_}/install')
 def install_engine(id_: str):
-    if id_ not in ('evoef', 'saambe3d'):
+    if id_ not in AUTO_ENGINES:
         raise ValueError('자동 설치를 지원하지 않는 엔진입니다.')
     with store.lock_engines([id_]):
         return queue_installation(id_)

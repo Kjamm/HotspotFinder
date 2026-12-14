@@ -117,7 +117,7 @@ function App() {
   const [history, setHistory] = useState<
       { id: string; name: string; candidates: number; created: number }[]
     >([]),
-    [engines, setEngines] = useState<Engine[]>([]);
+    [configs, setEngines] = useState<Engine[]>([]);
   const [source, setSource] = useState<StructureInfo | null>(null),
     [model, setModel] = useState(0),
     [g1, setG1] = useState<string[]>([]),
@@ -129,6 +129,21 @@ function App() {
     [rows, setRows] = useState<ResultRow[]>([]),
     [jobs, setJobs] = useState<Job[]>([]),
     [allJobs, setAllJobs] = useState<Job[]>([]);
+  // The API lists newest jobs first. Keep setup progress distinct from a
+  // regular calculation, which does not make a ready engine unavailable.
+  const engines = configs.map((engine) => {
+    const setup = allJobs.find(
+      (job) => job.engine === engine.id && (job.payload.install || job.payload.validation),
+    );
+    if (!setup) return engine;
+    if (setup.status === "queued" || setup.status === "running") {
+      const stage = setup.payload.install ? "install" : "validation";
+      return { ...engine, status: `${stage}_${setup.status}` };
+    }
+    if (setup.status === "failed" && setup.payload.install && !engine.executable)
+      return { ...engine, status: "install_failed" };
+    return engine;
+  });
   const [selection, setSelection] = useState<Set<string>>(new Set()),
     [focused, setFocused] = useState<string | null>(null),
     [engineSelection, setEngineSelection] = useState<string[]>([]);
@@ -316,6 +331,7 @@ function App() {
   const running = allJobs.filter((j) =>
     ["queued", "running"].includes(j.status),
   );
+  const preparing = running.filter((j) => j.payload.install || j.payload.validation);
   const columns = resultColumns(analysis?.imports ?? [], rows);
   const columnWidths = [44, 108, 84, ...columns.map(() => 112), 150];
   const imported = (dataset: ImportedDataset) => {
@@ -558,6 +574,20 @@ function App() {
         )}
         {page === "workbench" && (
           <div className="page-content">
+            {preparing.length > 0 && (
+              <div className="setup-progress" role="status">
+                <LoaderCircle className="spin" size={15} />
+                <span>
+                  {engines
+                    .filter((e) => preparing.some((j) => j.engine === e.id))
+                    .map((e) => `${e.name} · ${t(STATUS[e.status])}`)
+                    .join(" / ")}
+                </span>
+                <button className="text-button" onClick={() => setPage("jobs")}>
+                  {t("계산 작업")} <ChevronRight size={14} />
+                </button>
+              </div>
+            )}
             <div className="page-title">
               <div>
                 <h1>{analysis ? analysis.name : t("새 계면 분석")}</h1>
@@ -929,7 +959,9 @@ function App() {
                                   : t(STATUS[e.status] ?? e.status)}
                               </small>
                             </span>
-                            {e.status === "ready" ? (
+                            {preparing.some((j) => j.engine === e.id) ? (
+                              <LoaderCircle className="spin" size={16} />
+                            ) : e.status === "ready" ? (
                               <Check size={16} />
                             ) : (
                               <button

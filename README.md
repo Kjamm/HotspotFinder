@@ -18,6 +18,8 @@ python3 scripts/launch.py
 
 The launcher installs Python dependencies in the project's `.venv/` and builds the web interface on first use. Open the [local app](http://127.0.0.1:8765/) in your browser. Press Ctrl+C in the launch terminal to stop it.
 
+**EvoEF and SAAMBE-3D install and validate automatically in the background on first launch.** Cloning the repository only downloads the project files. Setup requires internet access, Git and a C/C++ compiler. On Ubuntu or Windows with WSL2, install `git` and `build-essential` inside Ubuntu. On macOS, use Xcode Command Line Tools.
+
 **To view saved results**, select **1JDH 결과 열기** (Open 1JDH results) on the home screen. The [bundled demo](examples/1JDH/) includes the structure and 159 precomputed FoldX, EvoEF and SAAMBE-3D scores across 53 residues. No calculation engines are needed. The Flex ddG sample contains illustrative averages and is excluded from comparisons by default. The initial consensus thresholds are for demonstration only.
 
 | Platform | Launch method |
@@ -30,7 +32,7 @@ End-to-end platform verification covers macOS on Apple Silicon. User-reported Wi
 
 ## Install calculation engines
 
-Open **계산 엔진** (Calculation engines) and install the tools you want to use. The app enables each engine after a local test calculation succeeds. The jobs screen shows progress and logs and provides controls to cancel or retry a job.
+The app enables each engine after a local test calculation succeeds. You can open the 1JDH demo while setup runs. **Jobs** shows progress and logs. If setup fails or you cancel it, use **Jobs → Retry** after resolving the issue. Restarting preserves configured engines and does not repeat failed or cancelled installations. To skip scheduling new automatic installs, launch with `HOTSPOT_AUTO_INSTALL=0 python3 scripts/launch.py`. Manual installation remains available under **Engines**.
 
 | Engine | Installation | Score for a single alanine substitution |
 | --- | --- | --- |
@@ -67,7 +69,7 @@ A positive score indicates predicted weakening of binding upon alanine substitut
 
 ## Compare with SAAMBE-3D
 
-In **계산 엔진**, choose **SAAMBE-3D → 자동 설치 및 검증**. The first installation needs internet access, Git and a C/C++ compiler. The installer uses an available Conda or micromamba installation. If neither is present, it downloads micromamba for the platform and verifies the archive hash.
+Wait for **SAAMBE-3D** to show **Ready** under **Engines**. The installer uses an available Conda or micromamba installation. If neither is present, it downloads micromamba for the platform and verifies the archive hash.
 
 Choose one chain per binding partner. SAAMBE-3D processes the selected residues as a single batch with one repeat. The app passes experimental conditions from the original PDB remarks to the regression model, which applies its own defaults for missing fields. [Official model and usage](https://github.com/delphi001/SAAMBE-3D/tree/182a2746c8adb7434f1ac28c111e6b3f031c59e7)
 

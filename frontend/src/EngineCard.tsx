@@ -54,7 +54,7 @@ export default function EngineCard({
       <div className="panel-heading">
         <h2>{engine.name}</h2>
         <span className={"status-dot " + (active ? "running" : engine.status)}>
-          {active
+          {active && engine.status === "ready"
             ? t("작업 진행 중")
             : t(STATUS[engine.status] ?? engine.status)}
         </span>

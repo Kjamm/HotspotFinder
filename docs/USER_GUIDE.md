@@ -4,7 +4,7 @@
 
 [Development notes (Korean)](DEVELOPMENT_NOTES.md)
 
-Choose **Open 1JDH results** to explore saved predictions without installing calculation engines. Choose **Load 1JTG example** to set up and run a new calculation.
+Choose **Open 1JDH results** to explore saved predictions while the engines install. Choose **Load 1JTG example** to set up and run a new calculation.
 
 ## 1. Launch the app
 
@@ -18,6 +18,8 @@ Leave the terminal open. If the browser does not open automatically, open the [l
 
 On macOS you can also double-click `HotspotFinder.command`. On Linux, launch from a terminal. On Windows, run the command and install engines inside Ubuntu on WSL2, then open the local app in your Windows browser. End-to-end platform testing covers Apple Silicon macOS. User-reported verification recorded on 2026-11-28 also confirms normal operation on Windows, including EvoEF and SAAMBE-3D. FoldX and Flex ddG were excluded from the Windows check. Standalone Linux end-to-end testing remains pending.
 
+EvoEF and SAAMBE-3D install automatically on first launch. Prepare Git and a C/C++ compiler beforehand (`git` and `build-essential` on Ubuntu or WSL2). Keep the server running until **Jobs** shows the installation and validation checks have finished. To skip scheduling new installations, use `HOTSPOT_AUTO_INSTALL=0 python3 scripts/launch.py`.
+
 ### Quick demo with saved 1JDH results
 
 1. On Windows, extract the GitHub ZIP, open the project directory in WSL2 Ubuntu and run the launcher above. Allow time for the first dependency download and UI build.
@@ -29,7 +31,7 @@ On macOS you can also double-click `HotspotFinder.command`. On Linux, launch fro
 
 1. Open **Interface analysis → Load 1JTG example**. Set **Partner 1** to A, **Partner 2** to B and **Chains to scan** to A. This asks which residues on chain A contact chain B.
 2. Leave the interface cutoff at **5 Å** and click **Inspect interface**. The sequence, 3D view and residue heatmap appear. At this stage the app has identified contacts. The engine columns fill when calculations finish.
-3. Open **Engines → EvoEF → Install and validate**. EvoEF needs Git and a C++ compiler. Follow installation and the example calculation under **Jobs**. Continue when EvoEF shows **Ready**. If an engine is already ready, you can use it instead.
+3. Follow installation and the example calculation under **Jobs**. Continue when EvoEF shows **Ready**. If you skipped automatic setup, choose **Engines → EvoEF → Install and validate**.
 4. Reopen the example under **Recent analyses**. Eligible interface residues are initially checked. For a short first run, clear the header checkbox in **Per-residue results**, then check two or three eligible rows. Clicking a residue label focuses it in the structure. Its checkbox controls whether it will be calculated.
 5. Under **Run calculations**, select EvoEF, leave **Repeats** at 1 and click **Calculate … residues**. Open **Jobs** to follow progress. Return to the analysis and click a scored residue to see the value, units and run details. With one successful repeat, the standard deviation (SD) is blank.
 6. To compare another engine, select it and submit the same residues. Open **Results analysis** and check the two engines. With at least two shared, fully calculated residues, you can inspect their mean ranks.
@@ -52,9 +54,9 @@ After **Inspect interface**, use **All residues / manual selection** to include 
 
 | Engine | Setup in **Engines** | Run settings and score |
 | --- | --- | --- |
-| EvoEF | Choose **Install and validate**. The app compiles the source locally. | Native EvoEF binding score units. |
+| EvoEF | The app compiles and checks EvoEF on first launch. | Native EvoEF binding score units. |
 | FoldX | Obtain the official distribution for your platform and choose **Install from archive**. | Change in interaction energy for the selected partners, in kcal/mol. |
-| SAAMBE-3D | Choose **Install and validate** to prepare its CPU environment and model. First installation needs internet, Git and a compiler. | Exactly one chain per partner. Selected residues run as a batch with one repeat. Predicted binding ΔΔG in kcal/mol. |
+| SAAMBE-3D | The app prepares and checks the CPU environment and model on first launch. | Exactly one chain per partner. Selected residues run as a batch with one repeat. Predicted binding ΔΔG in kcal/mol. |
 | Flex ddG | Install from a Rosetta archive containing the executable and database. | Check the residues of interest and use the separate **Flex ddG follow-up** panel. The default ensemble size is 35. Scores are in REU. |
 
 For existing installations, enter the absolute executable path and any required data directory in advanced settings. Save and run the test calculation. **Ready** means the example input ran and its output could be read. End-to-end engine verification is still pending for Flex ddG. [Installation details and distribution links](../README.md#install-calculation-engines)

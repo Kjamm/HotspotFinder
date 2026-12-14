@@ -147,7 +147,10 @@ def update_job(id_, **fields):
 def claim():
     with connect() as c:
         c.execute('BEGIN IMMEDIATE')
-        row = c.execute("SELECT * FROM jobs WHERE status='queued' AND cancel=0 ORDER BY created LIMIT 1").fetchone()
+        # Finish validation and user work before starting another background install.
+        row = c.execute("""SELECT * FROM jobs WHERE status='queued' AND cancel=0
+                           ORDER BY CASE WHEN analysis_id='installation' AND json_extract(payload, '$.startup')=1
+                                         THEN 1 ELSE 0 END, created, rowid LIMIT 1""").fetchone()
         if row is None:
             return None
         c.execute("UPDATE jobs SET status='running', updated=? WHERE id=?", (time.time(), row['id']))

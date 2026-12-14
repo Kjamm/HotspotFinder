@@ -122,6 +122,11 @@ export type StructureInfo = {
 export const residueLabel = (r: Residue) =>
   `${r.chain.trim() || "∅"}:${r.wt}${r.number}${r.icode}`;
 export const STATUS: Record<string, string> = {
+  install_queued: "설치 대기",
+  install_running: "설치 중",
+  install_failed: "설치 실패",
+  validation_queued: "검증 대기",
+  validation_running: "검증 중",
   ready: "실행 가능",
   not_installed: "설정 필요",
   needs_validation: "검증 필요",

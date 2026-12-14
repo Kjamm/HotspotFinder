@@ -19,17 +19,21 @@ with httpx.Client(base_url='http://127.0.0.1:8765',headers={'X-Hotspot-Client':'
     html=request('GET','/').text
     for asset in re.findall(r'(?:src|href)="(/assets/[^\"]+)"',html):
         assert request('GET',asset).content
-    if '--install' in sys.argv:
-        installation = request('POST', '/api/engines/evoef/install').json()['jobs'][0]
-        pending = [installation]
+    active_setup = next((j for j in request('GET', '/api/jobs').json()
+                         if j['engine'] == 'evoef' and j['status'] in ('queued', 'running')
+                         and (j['payload'].get('install') or j['payload'].get('validation'))), None)
+    if active_setup or '--install' in sys.argv:
+        # Join first-launch setup even if it has already reached validation.
+        installation = active_setup['id'] if active_setup else request('POST', '/api/engines/evoef/install').json()['jobs'][0]
         for _ in range(600):
             entries = {j['id']: j for j in request('GET', '/api/jobs').json()}
             installed = entries[installation]
-            if installed['status'] == 'succeeded':
-                pending = [installation, *installed['result']['validation_jobs']]
+            pending = [installation]
+            if installed['payload'].get('install') and installed['status'] == 'succeeded':
+                pending.extend(installed['result']['validation_jobs'])
             if any(entries[j]['status'] in ('failed', 'cancelled') for j in pending):
                 raise AssertionError([entries[j] for j in pending])
-            if len(pending) > 1 and all(entries[j]['status'] == 'succeeded' for j in pending):
+            if all(entries[j]['status'] == 'succeeded' for j in pending):
                 break
             time.sleep(.5)
         else:
