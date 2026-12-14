@@ -1,0 +1,68 @@
+name: Windows WSL launcher check
+on:
+  push:
+    branches: [codex/windows-wsl-check]
+
+permissions:
+  contents: read
+
+jobs:
+  launch:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Test the CMD menus without installing anything
+        id: menus
+        continue-on-error: true
+        run: ./tests/windows_launcher.ps1
+
+      - name: Prepare Ubuntu on WSL 2
+        uses: Vampire/setup-wsl@4c48163d9f981914dd8caa0fc335fe19cca5bff4 # v7.2.0
+        with:
+          distribution: Ubuntu-24.04
+          wsl-version: 2
+          use-cache: false
+
+      - name: Verify real wsl.exe can start the CMD probe in a path with spaces
+        run: |
+          wsl.exe --list --verbose
+          $kernel = wsl.exe --exec uname -r
+          if ($LASTEXITCODE -ne 0 -or "$kernel" -notmatch 'WSL2') { throw "Expected WSL 2, got $kernel" }
+          ./tests/windows_launcher.ps1 -WithWSL
+
+      - name: Launch the app and open saved 1JDH results in Chrome
+        timeout-minutes: 18
+        env:
+          HOTSPOT_AUTO_INSTALL: '0'
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          $env:WSLENV = "HOTSPOT_AUTO_INSTALL:DEBIAN_FRONTEND:" + $env:WSLENV
+          npm install --prefix tests --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot install browser test dependency' }
+          Set-Content -NoNewline -Encoding ascii quit.txt 'Q'
+          $cmd = Start-Process cmd.exe -ArgumentList '/d /c HotspotFinder.cmd' -PassThru -RedirectStandardInput quit.txt -RedirectStandardOutput out.log -RedirectStandardError err.log
+          try {
+            $deadline = (Get-Date).AddMinutes(15)
+            while ($true) {
+              if ($cmd.HasExited) { throw "Launcher exited early ($($cmd.ExitCode))" }
+              if ((Get-Date) -gt $deadline) { throw 'Timed out waiting for the app' }
+              try {
+                $health = Invoke-RestMethod http://127.0.0.1:8765/api/health -TimeoutSec 3
+                if ($health.status -eq 'ok' -and $health.local_only) { break }
+              } catch { }
+              Start-Sleep -Seconds 5
+            }
+            node tests/windows_browser.cjs
+            if ($LASTEXITCODE -ne 0) { throw 'Browser verification failed' }
+          } finally {
+            Get-Content out.log,err.log -Tail 30
+            if (!$cmd.HasExited) { taskkill.exe /PID $cmd.Id /T /F | Out-Null }
+          }
+
+      - name: Check menu test outcome
+        if: steps.menus.outcome == 'failure'
+        run: throw 'Windows menu tests failed'
